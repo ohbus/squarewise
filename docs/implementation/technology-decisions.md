@@ -5,8 +5,8 @@
 Use Kotlin on the JVM, Spring Boot, Gradle Kotlin DSL, Spring MVC for stateful
 REST services, and WebFlux/Spring GraphQL for the database-free BFF. Version
 selection is verified through dependency resolution and centralized in
-`gradle/libs.versions.toml`. The current baseline is Java 25, Kotlin 2.4.20,
-Spring Boot 4.1.1, Gradle 9.8.0, and Develocity Gradle plugin 4.5.0. The
+`gradle/libs.versions.toml`. The current baseline is Java 25, Kotlin 2.4.21,
+Spring Boot 4.2.0, Gradle 9.9.2, and Develocity Gradle plugin 4.5.0. The
 Develocity version is kept in `gradle.properties` because settings plugins are
 resolved before the project version catalog is available. The earlier Java 26 proposal was superseded;
 future baseline changes require a separately verified technology decision.
@@ -57,15 +57,22 @@ propagation or TTL expiry; balances and authorization are writer-bound.
 
 ## Messaging and API
 
-REST over HTTPS is the synchronous service boundary. RabbitMQ via Spring AMQP
-delivers transactional-outbox events to notifications and BFF invalidation
-fan-out. Use publisher confirms, durable queues, manual acknowledgements,
+REST over HTTPS is the synchronous service boundary. RabbitMQ via the
+`spring-boot-starter-rabbitmq` Spring AMQP 0.9.1 integration delivers
+transactional-outbox events to notifications and BFF invalidation fan-out. The
+generic `spring-boot-starter-amqp` starter targets AMQP 1.0 and is not the
+correct dependency for this application's `org.springframework.amqp.rabbit.*`
+APIs. Use publisher confirms, durable queues, manual acknowledgements,
 deduplicating inbox records, bounded retry and parking queues. A socket is only
 an invalidation hint; REST snapshot/change-feed recovery remains authoritative.
 
 GraphQL over HTTPS is the current BFF client API. GraphQL subscriptions over
 authenticated WebSockets carry group IDs and revisions, never authoritative
 balances. Every BFF replica has its own temporary fan-out queue.
+
+The Spring Boot 4.2/RabbitMQ migration and its dependency-release audit are
+recorded in [`openspec/changes/spring-boot-42-rabbitmq-migration/design.md`](../../openspec/changes/spring-boot-42-rabbitmq-migration/design.md)
+and [`docs/tasks/progress.md`](../tasks/progress.md).
 
 ## Security and operations
 

@@ -16,7 +16,7 @@ Implement tasks from an OpenSpec change.
 
 **Project check:** These steps expect a project that already uses OpenSpec. Before the first step that writes anything (`new change`, `archive`, `sync specs`, or authoring an artifact file), confirm the project has a root: run `openspec list --json` (with `--store <id>` when a store is selected, since the store is then the root) and read `root`. A root object means the project is set up. `"root": null` with no `status` diagnostic means it is not - there is no `openspec/` directory here, and a write such as `openspec new change` would create one as a side effect. The command also exits non-zero, which is that answer rather than a broken CLI, so read the JSON instead of retrying or working around it.
 
-Any `"root": null` result accompanied by a `status` diagnostic is a store-resolution error, regardless of the diagnostic wording. In both auto-selected and explicit-store paths, stop before writing and show the diagnostic's `message` and `fix`; use the no-root setup branches below only when `root` is null without a store diagnostic.
+`"root": null` with no status diagnostic, or with diagnostic code `no_openspec_root`, means uninitialized. In both auto-selected and explicit-store paths, use the no-root setup branches below for that case. Any other `"root": null` result accompanied by a status diagnostic is a store-resolution error; stop before writing and show the diagnostic's `message` and `fix`.
 
 Otherwise, with no root, what happens next depends on how this workflow was reached:
 

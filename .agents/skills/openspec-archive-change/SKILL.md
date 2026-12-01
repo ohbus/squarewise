@@ -111,9 +111,11 @@ In both branches, never create the root as a side effect: do not run `openspec i
 4. **Assess delta spec sync state**
 
    Use `artifactPaths.specs.existingOutputPaths` from status JSON as the only
-   delta-spec source. If the `specs` entry is missing or
-   `existingOutputPaths` is empty, proceed without a sync prompt and do not infer
-   delta specs from other artifacts.
+   delta-spec source, filtering it to paths whose final component is exactly
+   `spec.md`. Use that filtered `deltaSpecPaths` list for every assessment and
+   verification below. If the `specs` entry is missing or the filtered list is
+   empty, proceed without a sync prompt and do not infer delta specs from other
+   artifacts.
 
    **If delta specs exist:**
    - Compare each delta spec with its corresponding main spec at `<planningHome.root>/openspec/specs/<capability-path>/spec.md` (use the store-aware `planningHome.root` from step 2, not a hardcoded repo path)
@@ -136,7 +138,15 @@ In both branches, never create the root as a side effect: do not run `openspec i
    - "Sync now" or "Sync anyway" — sync, then verify (below). Do not start any sync while a capability is sync-blocked; explain the blocker and repeat the available choices.
    - Anything else — ask again rather than archiving
 
-   Before a selected sync writes any main spec, run
+   Before a selected sync writes any main spec, first run strict change
+   validation from `planningHome.changesDir`:
+   ```bash
+   openspec validate "<name>" --type change --strict
+   ```
+   using the same selected-root flags. If validation fails, display the
+   failures and stop before fetching instructions or writing any main spec.
+
+   After validation succeeds, run
    `openspec instructions specs --change "<name>" --json` once with the same
    selected-root flags. Require a zero exit status and valid artifact-instruction
    JSON. If the lookup fails or returns invalid JSON, report the error and stop
@@ -158,7 +168,7 @@ In both branches, never create the root as a side effect: do not run `openspec i
    - Verify that no delta-style section headers (`## ADDED Requirements`, `## MODIFIED Requirements`, `## REMOVED Requirements`, `## RENAMED Requirements`) remain in the main spec, adhering strictly to the sync workflow formatting rules.
    - Requirement blocks the sync wrote or changed use `### Requirement:` headings, and their scenarios use `#### Scenario:` headings, under the spec's `## Requirements` section. Leave content the delta does not mention exactly as it is.
 
-   Then re-run the comparison from the top of this step, including the explicitly retired, missing-spec case, against every capability that has a delta spec in `artifactPaths.specs.existingOutputPaths` — not only the ones the sync reports it touched. A successful sync leaves nothing left to apply, so each capability must now read as already synced:
+   Then re-run the comparison from the top of this step, including the explicitly retired, missing-spec case, against every capability in `deltaSpecPaths` — not only the ones the sync reports it touched. A successful sync leaves nothing left to apply, so each capability must now read as already synced:
    - ADDED requirements present
    - MODIFIED requirements carrying the scenario and description changes named in the delta, with their other scenarios intact
    - REMOVED requirements gone — and where this sync retired a capability (removed its last requirement, leaving `## Requirements` empty), its main spec deleted rather than left empty.
@@ -171,7 +181,7 @@ In both branches, never create the root as a side effect: do not run `openspec i
    Before creating the archive directory or moving `changeRoot`, run the
    applicable strict change validation from `planningHome.changesDir`:
    ```bash
-   openspec validate "<name>" --strict
+   openspec validate "<name>" --type change --strict
    ```
    Use the same selected-root flags as the preceding commands. This validation
    is mandatory for every archive choice, including "Archive without syncing".

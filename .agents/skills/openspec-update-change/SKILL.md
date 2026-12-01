@@ -89,7 +89,7 @@ This workflow revises artifacts that already exist; it never creates missing one
 
 6. **Point to the next step (guidance only - NEVER act on it)**
    - Artifacts with empty `existingOutputPaths` and status `ready` or `blocked` -> run `openspec status --change "<name>" --json` for the next artifact and point the user to `openspec instructions "<artifact-id>" --change "<name>" --json` for how to create it.
-   - Change already implemented (tasks checked off / already applied) -> the code may no longer match the revised plan. If the revision added at least one pending task, suggest `$openspec-apply-change (Codex) or /openspec-apply-change (other agents)` to carry the delta into code. If it added none, propose new or reopened tasks for user confirmation before suggesting apply, because apply reports `all_done` and implements nothing.
+   - Change already implemented (tasks checked off / already applied) -> the code may no longer match the revised plan. Compare the revision with the task list. If any checked implementation task changed, identify those tasks and ask the user to reopen them or add pending tasks describing those changes; do not recommend apply until that is done. If no checked task changed and at least one pending task was added, suggest `$openspec-apply-change (Codex) or /openspec-apply-change (other agents)` to carry the delta into code. If no pending task was added, propose new or reopened tasks for user confirmation before suggesting apply, because apply reports `all_done` and implements nothing.
    - Everything done and implemented -> suggest `$openspec-archive-change (Codex) or /openspec-archive-change (other agents)`.
 
 **Output**
