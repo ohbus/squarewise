@@ -71,8 +71,8 @@ authenticated WebSockets carry group IDs and revisions, never authoritative
 balances. Every BFF replica has its own temporary fan-out queue.
 
 The Spring Boot 4.2/RabbitMQ migration and its dependency-release audit are
-recorded in [`openspec/changes/spring-boot-42-rabbitmq-migration/design.md`](../../openspec/changes/spring-boot-42-rabbitmq-migration/design.md)
-and [`docs/tasks/progress.md`](../tasks/progress.md).
+recorded in [PR #69](https://github.com/ohbus/squarewise/pull/69) and the
+stable verification ledger in [`docs/tasks/progress.md`](../tasks/progress.md).
 
 ## Security and operations
 
