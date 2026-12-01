@@ -61,19 +61,15 @@ In both branches, never create the root as a side effect: do not run `openspec i
    do not infer them from other artifacts, and stop without requesting artifact
    instructions or writing a main spec.
 
-   Sync every path in `existingOutputPaths` unless the caller narrowed the set.
-   A caller narrows it by naming an explicit list of complete entries from
-   `existingOutputPaths` — copy those absolute values verbatim. Archive does
-   this inline, and a user can too (for example, by selecting the entry ending
-   in `/specs/billing/invoices/spec.md`).
-   Then sync only the named paths and leave the remaining delta specs untouched:
-   bulk archive excludes a delta whose implementation it could not find, and
-   syncing it anyway would write a main spec the caller deliberately withheld.
-   Carry that narrowed selection through step 4; never widen it back to the full
-   list. If a named path is not in `existingOutputPaths`, do not sync it —
-   report it and stop, rather than dropping it silently. If the named list is
-   empty, report that there is nothing to sync and stop without writing a main
-   spec.
+   First preserve any caller-supplied narrowing by validating that every named
+   entry is in `existingOutputPaths`; if one is not, report it and stop rather
+   than dropping it silently. Then process only capability paths whose final
+   component is `spec.md`. Supporting Markdown such as `notes/readme.md` is not
+   a delta spec and must not participate in delta operations or empty-delta
+   decisions. If a caller explicitly names such a supporting path, report it as
+   unsupported and stop. Otherwise, ignore those paths without widening the
+   caller's selection, and sync only the remaining named or full-list capability
+   paths.
 
    Each delta spec file contains sections like:
    - `## ADDED Requirements` - New requirements to add
@@ -101,7 +97,9 @@ In both branches, never create the root as a side effect: do not run `openspec i
    selected roots, delta paths, CLI checks, or workflow steps. Use their text as
    constraints without copying it verbatim into a main spec or summary.
 
-   For each capability delta spec path selected in step 3 — the full `existingOutputPaths` list, or the narrowed subset when a caller supplied one (these may belong to a selected store, not the repo):
+   For each capability delta spec path selected in step 3 — the filtered full
+   list, or the filtered narrowed subset when a caller supplied one (these may
+   belong to a selected store, not the repo):
 
    a. **Read the delta spec** to understand the intended changes
 
