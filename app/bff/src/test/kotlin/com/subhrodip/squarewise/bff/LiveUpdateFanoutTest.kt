@@ -13,6 +13,7 @@ import java.time.ZoneOffset
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicLong
 
 class LiveUpdateFanoutTest {
     @Test
@@ -305,12 +306,13 @@ class LiveUpdateFanoutTest {
         val fanout = LiveUpdateFanout(queueCapacity = 1_024)
         fanout.subscribe("user-1", "group-1")
         val start = CountDownLatch(1)
+        val revisions = AtomicLong()
         val executor = Executors.newFixedThreadPool(16)
         try {
             val attempts = (1..16).map {
                 executor.submit {
                     start.await()
-                    repeat(64) { fanout.emitInvalidation("group-1", it.toLong()) }
+                    repeat(64) { fanout.emitInvalidation("group-1", revisions.incrementAndGet()) }
                 }
             }
             start.countDown()
