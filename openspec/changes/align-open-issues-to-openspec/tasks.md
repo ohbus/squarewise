@@ -2,13 +2,13 @@
 
 ## 1. Canonical OpenSpec and governance
 
-- [ ] 1.1 Consolidate Issue #34's proposal, design, and checklist here; remove
+- [x] 1.1 Consolidate Issue #34's proposal, design, and checklist here; remove
   the duplicate active change after all links are updated.
-- [ ] 1.2 Add the canonical OpenSpec link and capability/task mapping to issues
+- [x] 1.2 Add the canonical OpenSpec link and capability/task mapping to issues
   #20–#45 with `gh`, preserving metadata and dependencies.
-- [ ] 1.3 Update PR #73 title/body to describe this umbrella change and retain
+- [x] 1.3 Update PR #73 title/body to describe this umbrella change and retain
   `Refs` links rather than auto-closing backlog issues.
-- [ ] 1.4 Keep pre-cutover registry/board authority explicit and record the
+- [x] 1.4 Keep pre-cutover registry/board authority explicit and record the
   Issue #34 review-thread evidence.
 
 ## 2. CI and delivery (#22, #27)
@@ -46,14 +46,14 @@
 
 ## 6. PR #73 implementation and verification
 
-- [ ] 6.1 Serialize concurrent Reactor unicast sink emissions in
+- [x] 6.1 Serialize concurrent Reactor unicast sink emissions in
   `LiveUpdateFanout.SubscriptionInvalidationChannel` without changing the
   public API or bounded pending semantics.
-- [ ] 6.2 Use unique revisions in the concurrent regression test and require all
+- [x] 6.2 Use unique revisions in the concurrent regression test and require all
   worker futures to complete without exceptions.
-- [ ] 6.3 Run focused repeated tests, the BFF suite, full JVM coverage, OpenSpec,
+- [x] 6.3 Run focused repeated tests, the BFF suite, full JVM coverage, OpenSpec,
   workflow, Python typing, Compose, and diff checks.
-- [ ] 6.4 Record exact evidence and commit hashes in `docs/tasks/progress.md`.
+- [x] 6.4 Record exact evidence and commit hashes in `docs/tasks/progress.md`.
 
 ## Completion rule
 
