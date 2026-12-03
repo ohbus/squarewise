@@ -16,8 +16,11 @@ GitHub-native tracking migration.
 - Synchronize the DOC-28 validation command in its task detail and registry.
 - Record validation evidence and reply to the corresponding PR #19 review
   threads when each correction lands.
-- Keep Issue #34 as the live execution record and do not allocate a new local
-  task identifier.
+- Keep Issue #34 as the issue identity and live task pointer. Its execution
+  authority is conditional: while execution_tracking.cutover_status is
+  pending_project_setup, the registry and board remain authoritative for live
+  status; after cutover, Issue #34 and the linked project become authoritative.
+  Do not allocate a new local task identifier.
 
 ## Capabilities
 

@@ -14,7 +14,10 @@ introducing a new local task ID.
 
 **Goals:**
 
-- Make Issue #34 the live execution record for this work.
+- Make Issue #34 the issue identity and task pointer for this work. Its live
+  execution authority follows execution_tracking.cutover_status: the registry
+  and board remain authoritative while cutover is pending, and Issue #34 plus
+  the linked project become authoritative after cutover.
 - Use this OpenSpec change as the durable proposal, design, and task checklist.
 - Make every owned governance document agree on authority, migration mapping,
   coordinator handoff, milestone assignment, and pre-cutover registration.
@@ -33,14 +36,17 @@ introducing a new local task ID.
 ## Decisions
 
 1. OpenSpec is the durable planning format. The proposal, design, and
-   checklist in this change define the work; Issue #34 owns live status,
-   assignment, priority, blockers, and closure.
+   checklist in this change define the work. Issue #34 is the issue identity;
+   live status, assignment, priority, blockers, and closure follow the
+   registry/board fallback until cutover, then move to Issue #34 and its linked
+   project.
 2. No capability delta is created. The work changes documentation and
    tracking behavior only, so .openspec.yaml uses skip_specs: true rather
    than inventing a runtime requirement.
 3. Existing authoritative paths remain authoritative. The task detail and
-   registry retain durable acceptance and migration evidence, while the issue
-   remains the mutable execution pointer after cutover.
+   registry retain durable acceptance and migration evidence, while the
+   registry/board or, after cutover, Issue #34/project own mutable execution
+   state.
 4. Review evidence is explicit. Each corrected PR #19 thread receives a
    reply naming the exact file and validation evidence; unresolved findings
    block completion.
