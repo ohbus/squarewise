@@ -262,7 +262,9 @@ class LiveUpdateFanout(
 
         fun emit(invalidation: GroupInvalidation): Boolean {
             if (!reserve()) return false
-            return when (sink.tryEmitNext(invalidation)) {
+            // Reactor's unicast sink requires serialized producer access.
+            val result = synchronized(sink) { sink.tryEmitNext(invalidation) }
+            return when (result) {
                 Sinks.EmitResult.OK, Sinks.EmitResult.FAIL_ZERO_SUBSCRIBER -> true
                 else -> {
                     pending.decrementAndGet()
@@ -272,7 +274,7 @@ class LiveUpdateFanout(
         }
 
         fun complete() {
-            sink.tryEmitComplete()
+            synchronized(sink) { sink.tryEmitComplete() }
         }
 
         private fun reserve(): Boolean {
