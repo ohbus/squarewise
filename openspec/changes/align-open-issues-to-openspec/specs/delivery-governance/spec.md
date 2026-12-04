@@ -28,3 +28,23 @@ state only after that transition.
 - **WHEN** a task is started while cutover is pending
 - **THEN** the registry/board remains authoritative for live state and the issue
   remains the identity and traceability pointer
+
+### Requirement: Issue bodies are executable OpenSpec projections
+
+Every aligned issue SHALL contain the relevant capability requirements and
+scenarios, issue-specific design boundaries, dependencies, owned paths,
+acceptance criteria, validation commands, evidence location, and rollback
+guidance in the `OpenSpec Change Issue` structure.
+
+#### Scenario: Maintainer executes an aligned issue
+
+- **WHEN** a maintainer opens issue #20–#45
+- **THEN** the body contains enough relevant OpenSpec detail to execute and
+  validate the task without reconstructing the requirement from issue history
+
+#### Scenario: The repository specification changes
+
+- **WHEN** the linked OpenSpec proposal, design, capability specification, or
+  task evidence changes
+- **THEN** the issue body is refreshed as an execution projection while the
+  repository artifacts remain the durable source of truth
