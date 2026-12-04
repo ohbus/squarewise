@@ -12,6 +12,22 @@ Each issue body receives the same canonical OpenSpec link and a capability/task
 anchor. Existing dependencies are preserved rather than recreated in prose.
 Epics coordinate their child tasks; they do not duplicate child acceptance.
 
+## Issue body projection
+
+Each issue body SHALL use the `OpenSpec Change Issue` structure with these
+sections: Objective, Source and Evidence, Requirements and Scenarios, Design,
+Dependencies and Mapping, Owned Paths, Acceptance Criteria, Validation and
+Evidence, Risk/Compatibility/Rollback, and Tracking and Authority. The body
+includes the complete relevant capability specification and issue-specific
+acceptance criteria so a maintainer can execute the task from GitHub without
+opening another page.
+
+The repository OpenSpec remains authoritative for durable requirements,
+scenarios, design decisions, and evidence history. The GitHub body is an
+execution projection and SHALL be refreshed when the linked OpenSpec changes.
+The projection MUST NOT mark an acceptance item complete without evidence and
+MUST NOT change issue state, dependencies, or ownership by implication.
+
 ## Capability grouping
 
 | Capability | Issues | Evidence boundary |
