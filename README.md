@@ -7,8 +7,8 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg" alt="License: AGPL-3.0-only"></a>
-  <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-2.4.20-purple.svg" alt="Kotlin"></a>
-  <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-4.1.1-brightgreen.svg" alt="Spring Boot"></a>
+  <a href="https://kotlinlang.org"><img src="https://img.shields.io/badge/Kotlin-2.4.21-purple.svg" alt="Kotlin"></a>
+  <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-4.2.0-brightgreen.svg" alt="Spring Boot"></a>
   <a href="https://adoptium.net"><img src="https://img.shields.io/badge/Java-25-orange.svg" alt="Java"></a>
 </p>
 
@@ -68,13 +68,13 @@ flowchart LR
 
 ## Tech Stack
 
-- **Language & Runtime**: [Kotlin 2.4.20](https://kotlinlang.org/) with JVM 25.
-- **Framework**: [Spring Boot 4.1.1](https://spring.io/projects/spring-boot) (Spring Data JPA, Spring Web / WebFlux, Spring GraphQL).
-- **Build Tool**: [Gradle Kotlin DSL](https://gradle.org/) with centralized version catalog (`gradle/libs.versions.toml`).
-- **Database**: [PostgreSQL 17](https://www.postgresql.org/) with [Flyway](https://flywaydb.org/) schema migrations and Hibernate validation.
+- **Language & Runtime**: [Kotlin 2.4.21](https://kotlinlang.org/) with JVM 25.
+- **Framework**: [Spring Boot 4.2.0](https://spring.io/projects/spring-boot) (Spring Data JPA, Spring Web / WebFlux, Spring GraphQL).
+- **Build Tool**: [Gradle 9.9.4 (Kotlin DSL)](https://gradle.org/) with centralized version catalog (`gradle/libs.versions.toml`).
+- **Database**: [PostgreSQL 17](https://www.postgresql.org/) with pgJDBC 42.7.15, [Flyway](https://flywaydb.org/) schema migrations and Hibernate validation.
 - **Messaging & Events**: [RabbitMQ 4.3](https://www.rabbitmq.com/) with Transactional Outbox pattern.
 - **Local Mail Testing**: [Mailpit](https://github.com/axllent/mailpit) for capturing outbound SMTP traffic.
-- **Testing & Quality**: JUnit 5, MockMvc, WebTestClient, JaCoCo test coverage, and Spotless linting.
+- **Testing & Quality**: JUnit 5, MockMvc, WebTestClient, JaCoCo test coverage, and Spotless 8.12.0 linting.
 
 ---
 
