@@ -355,3 +355,9 @@ This workstream manages the six-digit `DM-L-C-EE` domain/module error-code stand
 | CORE-31 | core | done | Recurring schedule participant membership identity and currency validation hardening |
 | CORE-32 | core | done | Multi-currency balance deterministic sorting and CSV export pagination bounds |
 | CORE-33 | quality | done | Multi-currency end-to-end integration and zero-sum property testing suite |
+
+## Gradle dependency refresh
+
+| ID | Owner | Status | Deliverable |
+| --- | --- | --- | --- |
+| [OPS-34](details/OPS-34.md) | coordinator | in_progress | Verify the Gradle and Kotlin refresh scoped to PR #77 |

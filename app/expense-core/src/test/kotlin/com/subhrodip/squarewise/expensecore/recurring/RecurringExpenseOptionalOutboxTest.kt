@@ -23,7 +23,6 @@ import org.mockito.ArgumentMatchers.any
 import org.mockito.ArgumentMatchers.anyString
 import org.mockito.ArgumentMatchers.eq
 import org.mockito.ArgumentMatchers.isNull
-import org.mockito.Mockito.doThrow
 import org.mockito.Mockito.doAnswer
 import org.mockito.Mockito.doReturn
 import org.mockito.Mockito.mock
@@ -78,11 +77,16 @@ class RecurringExpenseOptionalOutboxTest {
             )
         )
             .thenReturn(false)
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: Array<Any>::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
-        doReturn(listOf(arrayOf<Any>("alice", UUID.randomUUID()))).`when`(query).resultList
-        doThrow(IllegalStateException("expense store unavailable"))
+        `when`(query.resultList).thenReturn(listOf(UUID.randomUUID()))
+        var storeCalled = false
+        doAnswer {
+            assertTrue(!schedule.paused)
+            storeCalled = true
+            throw IllegalStateException("expense store unavailable")
+        }
             .`when`(expenseStore)
             .create(
                 any(UUID::class.java) ?: UUID(0, 0),
@@ -115,6 +119,7 @@ class RecurringExpenseOptionalOutboxTest {
         )
 
         inActiveTransaction { assertEquals(0, service.processDueOccurrences(occurrenceDate)) }
+        assertTrue(storeCalled)
         assertTrue(schedule.paused)
         assertEquals(occurrenceDate, schedule.nextOccurrenceDate)
     }
@@ -155,7 +160,7 @@ class RecurringExpenseOptionalOutboxTest {
                 any(LocalDate::class.java) ?: occurrenceDate
             )
         ).thenReturn(false)
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: UUID::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
         `when`(query.resultList).thenReturn(listOf(payerId, otherId))
@@ -225,7 +230,7 @@ class RecurringExpenseOptionalOutboxTest {
                 any(LocalDate::class.java) ?: occurrenceDate
             )
         ).thenReturn(false)
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: UUID::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
         `when`(query.resultList).thenReturn(participantIds)
@@ -309,7 +314,7 @@ class RecurringExpenseOptionalOutboxTest {
                 else -> error("unexpected schedule claim")
             }
         }.`when`(scheduleRepository).findForUpdate(any(UUID::class.java) ?: UUID(0, 0))
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: UUID::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
         `when`(query.resultList).thenReturn(listOf(memberId))
@@ -357,7 +362,7 @@ class RecurringExpenseOptionalOutboxTest {
                 any(LocalDate::class.java) ?: asOfDate
             )
         ).thenReturn(false)
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: UUID::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
         `when`(query.resultList).thenReturn(listOf(memberId))
@@ -403,7 +408,7 @@ class RecurringExpenseOptionalOutboxTest {
                 any(LocalDate::class.java) ?: asOfDate
             )
         ).thenReturn(false)
-        doReturn(query).`when`(entityManager).createQuery(anyString(), any<Class<*>>() ?: UUID::class.java)
+        doReturn(query).`when`(entityManager).createQuery(anyString(), eq(UUID::class.java) ?: UUID::class.java)
         `when`(query.setParameter("groupId", groupId)).thenReturn(query)
         `when`(query.setMaxResults(101)).thenReturn(query)
         `when`(query.resultList).thenReturn(listOf(memberId))
