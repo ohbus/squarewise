@@ -10,6 +10,12 @@
   `Refs` links rather than auto-closing backlog issues.
 - [x] 1.4 Keep pre-cutover registry/board authority explicit and record the
   Issue #34 review-thread evidence.
+- [x] 1.5 Rewrite issues #20–#45 using the complete relevant OpenSpec issue-body
+  projection without changing their state, dependencies, or ownership.
+- [x] 1.6 Apply the `openspec` label to issues #20–#45 and verify existing
+  semantic labels, milestones, assignees, and native sub-issues are preserved.
+- [x] 1.7 Verify every rewritten body has the required OpenSpec sections and is
+  synchronized with the canonical capability and task mapping.
 
 ## 2. CI and delivery (#22, #27)
 
