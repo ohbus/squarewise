@@ -7,6 +7,6 @@
 ## 2. Verification and delivery
 
 - [x] 2.1 Run the fresh focused suite, full build, Spotless, JaCoCo, and confirm four boot JARs.
-- [ ] 2.2 Run the Expense Core PostgreSQL job, contracts, SBOM, and whitespace checks.
-- [ ] 2.3 Sync active version references and record the exact commands, evidence, and limitations.
+- [x] 2.2 Run the Expense Core PostgreSQL job, contracts, SBOM, and whitespace checks.
+- [x] 2.3 Sync active version references and record the exact commands, evidence, and limitations.
 - [ ] 2.4 Confirm green hosted PR CI, JVM coverage and Java/Kotlin CodeQL on the candidate commit.
