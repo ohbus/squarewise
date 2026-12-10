@@ -31,6 +31,38 @@
   },
   "tasks": [
     {
+      "id": "OPS-35",
+      "title": "Verify the Gradle refresh with Kotlin 2.4.21",
+      "phase": "implementation",
+      "status": "in_progress",
+      "owner_role": "coordinator",
+      "owner_agent": "/root",
+      "depends_on": [
+        "FND-01"
+      ],
+      "owned_paths": [
+        "gradle/",
+        "**/gradle.lockfile",
+        "README.md",
+        "docs/implementation/technology-decisions.md",
+        "openspec/changes/refresh-gradle-with-kotlin-2421/",
+        "docs/tasks/details/OPS-35.md"
+      ],
+      "specification": "docs/tasks/details/OPS-35.md",
+      "acceptance_criteria": [
+        "Verify the locked Java 25 build and hosted PR CI, JVM coverage, and Java/Kotlin CodeQL."
+      ],
+      "validation_commands": [
+        "openspec validate refresh-gradle-with-kotlin-2421 --strict",
+        "./gradlew build spotlessCheck jacocoTestReport",
+        "make contracts sbom-validate",
+        "git diff --check"
+      ],
+      "evidence": [],
+      "reviewer": "/root",
+      "blocker": null
+    },
+    {
       "id": "DOC-01",
       "parent_id": "MILESTONE-DOCUMENTATION",
       "title": "Create tracker and task specifications",
