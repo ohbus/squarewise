@@ -8,15 +8,26 @@ registry and board remain the live-state fallback; after cutover, the mapped
 GitHub issue and `Squarewise Delivery` project own mutable execution state.
 The linked OpenSpec proposal, design, capability specifications, and task list
 own durable requirements, scenarios, design decisions, acceptance criteria,
-validation commands, and evidence history. Task details and the registry retain
-synchronized implementation notes and migrated mappings.
+validation commands, and evidence history once their content has parity with
+the mapped task. Task details and the registry retain synchronized
+implementation notes and migrated mappings.
 
-If copies differ, the linked OpenSpec wins for durable content. GitHub and the
+If copies differ after parity is verified, the linked OpenSpec wins for durable
+content. Before parity, the task detail remains authoritative for any
+issue-specific requirement absent from the linked capability or task content;
+the OpenSpec migration cannot silently remove that requirement. GitHub and the
 Project win for mutable execution fields after cutover, while the registry and
 board win for those fields before cutover. An issue body is an executable
 projection of the linked OpenSpec, so it is refreshed after durable content
 changes and cannot independently change requirements, acceptance, ownership, or
 dependencies.
+
+Parity is an explicit migration gate. For example, ERRC-31 remains governed by
+its task detail until the linked change includes its future API-major charter,
+product-approval gate, and issue-specific acceptance. OPS-22 likewise retains
+its task-detail requirements for k6 summaries, infrastructure telemetry, and
+reviewed cost, recovery-time, and scaling-limit evidence until those criteria
+are represented in the linked OpenSpec.
 
 Each issue body receives the same canonical OpenSpec link and a capability/task
 anchor. Existing dependencies are preserved rather than recreated in prose.

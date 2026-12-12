@@ -16,6 +16,8 @@
   semantic labels, milestones, assignees, and native sub-issues are preserved.
 - [x] 1.7 Verify every rewritten body has the required OpenSpec sections and is
   synchronized with the canonical capability and task mapping.
+- [x] 1.8 Define the acceptance-parity gate, preserve task-detail authority for
+  unmigrated criteria, and map legacy OPS-20 to the linked umbrella change.
 
 ## 2. CI and delivery (#22, #27)
 

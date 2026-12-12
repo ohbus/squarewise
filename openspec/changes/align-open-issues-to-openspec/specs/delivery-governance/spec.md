@@ -42,6 +42,20 @@ guidance in the `OpenSpec Change Issue` structure.
 - **THEN** the body contains enough relevant OpenSpec detail to execute and
   validate the task without reconstructing the requirement from issue history
 
+### Requirement: Migration preserves task-specific acceptance
+
+The linked OpenSpec SHALL NOT become the sole authority for a migrated task
+until its capability and task content represents every issue-specific acceptance
+criterion. Until parity is verified, the task detail SHALL remain authoritative
+for any criterion absent from the linked OpenSpec.
+
+#### Scenario: A linked change omits a task-specific gate
+
+- **WHEN** an issue-specific acceptance criterion is absent from the linked
+  capability or task content
+- **THEN** the task detail remains authoritative for that criterion and the
+  issue projection SHALL preserve it
+
 #### Scenario: The repository specification changes
 
 - **WHEN** the linked OpenSpec proposal, design, capability specification, or

@@ -12,8 +12,11 @@ this order:
    issue and Project for live state; otherwise use
    [`docs/tasks/board.md`](docs/tasks/board.md) as the fallback queue. Read
    [`docs/tasks/progress.md`](docs/tasks/progress.md) for verified history.
-3. Read [`docs/implementation/plan.md`](docs/implementation/plan.md) and the
-   relevant task detail under [`docs/tasks/details/`](docs/tasks/details/).
+3. Read [`docs/implementation/plan.md`](docs/implementation/plan.md), the
+   relevant task detail under [`docs/tasks/details/`](docs/tasks/details/), and
+   the linked OpenSpec change before implementation. For the current migration,
+   legacy `OPS-20` maps to issue `#23` and
+   [`openspec/changes/align-open-issues-to-openspec/`](openspec/changes/align-open-issues-to-openspec/).
 4. Read the applicable product, architecture, contract, quality, and operations
    documents before making design or implementation decisions:
    - Product scope: [`docs/product/mvp.md`](docs/product/mvp.md)
@@ -72,12 +75,15 @@ state, and contracts control externally visible behavior.
 | Operations and local development | `infra/`, `Makefile`, `docs/operations/` | Keep clone-and-run workflows and version references synchronized |
 
 Linked OpenSpec artifacts are authoritative for durable requirements, scenarios,
-design, acceptance, validation, and evidence history. After cutover, GitHub is
-the execution state machine for mutable status, ownership, dependencies, and
-schedule; before cutover, the registry and board own those fields. GitHub issue
-bodies project the linked OpenSpec and must be refreshed when it changes. The
-progress ledger is the evidence log, and task detail files preserve synchronized
-implementation notes and migrated history.
+design, acceptance, validation, and evidence history only after their capability
+and task content has parity with the linked task's issue-specific acceptance.
+Until that parity is verified, the task detail remains authoritative for any
+unrepresented requirement; an issue projection cannot demote or remove it. After
+cutover, GitHub is the execution state machine for mutable status, ownership,
+dependencies, and schedule; before cutover, the registry and board own those
+fields. GitHub issue bodies project the linked OpenSpec and must be refreshed
+when it changes. The progress ledger is the evidence log, and task detail files
+preserve synchronized implementation notes and migrated history.
 
 ## End-of-task protocol
 

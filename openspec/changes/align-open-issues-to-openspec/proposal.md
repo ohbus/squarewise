@@ -15,8 +15,8 @@ reviewable entry point for the complete alignment.
 - Preserve existing GitHub dependencies, labels, milestones, assignees, and
   issue acceptance criteria while adding canonical OpenSpec links.
 - Normalize each aligned issue body into a self-contained OpenSpec execution
-  projection while keeping the repository artifacts authoritative for durable
-  requirements and evidence.
+  projection while retaining task-detail authority for issue-specific durable
+  requirements until the linked OpenSpec has verified acceptance parity.
 - Harden concurrent per-subscription invalidation emission in the BFF and keep
   a deterministic regression test for the original CI failure.
 - Record validation and hosted-check evidence without closing backlog issues or
