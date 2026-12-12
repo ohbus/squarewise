@@ -17,6 +17,9 @@ this order:
    the linked OpenSpec change before implementation. For the current migration,
    legacy `OPS-20` maps to issue `#23` and
    [`openspec/changes/align-open-issues-to-openspec/`](openspec/changes/align-open-issues-to-openspec/).
+   If a registered task has no linked OpenSpec change, use its task detail as
+   the required specification and record the missing-link limitation; do not
+   invent a change or block the session on discovering a nonexistent one.
 4. Read the applicable product, architecture, contract, quality, and operations
    documents before making design or implementation decisions:
    - Product scope: [`docs/product/mvp.md`](docs/product/mvp.md)

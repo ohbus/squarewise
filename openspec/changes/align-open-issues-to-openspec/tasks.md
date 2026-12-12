@@ -11,7 +11,10 @@
 - [x] 1.4 Keep pre-cutover registry/board authority explicit and record the
   Issue #34 review-thread evidence.
 - [x] 1.5 Rewrite issues #20–#45 using the complete relevant OpenSpec issue-body
-  projection without changing their state, dependencies, or ownership.
+  projection without changing their state, dependencies, or ownership; preserve
+  OPS-22's k6-summary and infrastructure-telemetry gates in issue #24 and
+  ERRC-31's future API-major product-approval gate in issue #32, with each
+  task detail remaining authoritative until acceptance parity is verified.
 - [x] 1.6 Apply the `openspec` label to issues #20–#45 and verify existing
   semantic labels, milestones, assignees, and native sub-issues are preserved.
 - [x] 1.7 Verify every rewritten body has the required OpenSpec sections and is
