@@ -6,7 +6,17 @@ GitHub issue numbers remain the task identifiers. Because
 `execution_tracking.cutover_status` is currently `pending_project_setup`, the
 registry and board remain the live-state fallback; after cutover, the mapped
 GitHub issue and `Squarewise Delivery` project own mutable execution state.
-This change owns durable scope, acceptance, validation, and evidence only.
+The linked OpenSpec proposal, design, capability specifications, and task list
+own durable requirements, scenarios, design decisions, acceptance criteria,
+validation commands, and evidence history. Task details and the registry retain
+synchronized implementation notes and migrated mappings.
+
+If copies differ, the linked OpenSpec wins for durable content. GitHub and the
+Project win for mutable execution fields after cutover, while the registry and
+board win for those fields before cutover. An issue body is an executable
+projection of the linked OpenSpec, so it is refreshed after durable content
+changes and cannot independently change requirements, acceptance, ownership, or
+dependencies.
 
 Each issue body receives the same canonical OpenSpec link and a capability/task
 anchor. Existing dependencies are preserved rather than recreated in prose.
@@ -22,11 +32,10 @@ includes the complete relevant capability specification and issue-specific
 acceptance criteria so a maintainer can execute the task from GitHub without
 opening another page.
 
-The repository OpenSpec remains authoritative for durable requirements,
-scenarios, design decisions, and evidence history. The GitHub body is an
-execution projection and SHALL be refreshed when the linked OpenSpec changes.
-The projection MUST NOT mark an acceptance item complete without evidence and
-MUST NOT change issue state, dependencies, or ownership by implication.
+The issue body SHALL include enough of the linked OpenSpec to execute the task
+without reconstructing requirements from issue history. It SHALL be refreshed
+when the linked OpenSpec changes, MUST NOT mark an acceptance item complete
+without evidence, and MUST NOT change durable requirements by implication.
 
 ## Capability grouping
 

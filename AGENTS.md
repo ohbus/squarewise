@@ -65,14 +65,19 @@ state, and contracts control externally visible behavior.
 | Technology and versions | `docs/implementation/technology-decisions.md`, `gradle/libs.versions.toml`, `infra/versions.env.example` | Record evidence for version changes; never duplicate versions in build files |
 | REST, GraphQL, events, errors | `contracts/` | Change and validate the contract before changing an API |
 | Work status, assignment, priority, schedule | Mapped GitHub issue and `Squarewise Delivery` after cutover; registry/board before cutover | Update the active authority before work starts and when execution state changes |
-| Task specification and identifier | GitHub issue after cutover; `docs/tasks/details/` and `docs/tasks/registry.yaml` for migrated history | Keep objective, owned paths, acceptance, validation, and migration mapping synchronized |
+| Durable task specification and acceptance | Linked OpenSpec proposal, design, capability specifications, and task list; `docs/tasks/details/` remains the synchronized implementation record for migrated history without a linked change | Keep durable requirements and acceptance in precedence order, and refresh the GitHub issue projection when they change |
+| Task identifier and mutable execution state | GitHub issue and `Squarewise Delivery` after cutover; `docs/tasks/registry.yaml` and `docs/tasks/board.md` before cutover | Keep identifiers, status, ownership, dependencies, and mapping synchronized |
 | Verification history | `docs/tasks/progress.md` | Record commands, evidence, limitations, and commit hashes for every completed increment |
 | Test policy | `docs/quality/` and `tests/` | Add meaningful tests for public behavior and update acceptance evidence |
 | Operations and local development | `infra/`, `Makefile`, `docs/operations/` | Keep clone-and-run workflows and version references synchronized |
 
-After cutover, GitHub is the execution state machine; before cutover, the
-registry and board remain the fallback. The progress ledger is the evidence log,
-and task detail files are the implementation specifications. None are optional.
+Linked OpenSpec artifacts are authoritative for durable requirements, scenarios,
+design, acceptance, validation, and evidence history. After cutover, GitHub is
+the execution state machine for mutable status, ownership, dependencies, and
+schedule; before cutover, the registry and board own those fields. GitHub issue
+bodies project the linked OpenSpec and must be refreshed when it changes. The
+progress ledger is the evidence log, and task detail files preserve synchronized
+implementation notes and migrated history.
 
 ## End-of-task protocol
 
