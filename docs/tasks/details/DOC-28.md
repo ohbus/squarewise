@@ -129,4 +129,5 @@ All nine #74 review threads were resolved at inspection. Preserve task-detail
 authority until every criterion is represented, including #24 target proof and
 #32 future major-version product approval. The approved projection workflow
 supersedes the original prohibition on synchronization for generated issue
-sections only. Assignment, relationships and scheduling remain GitHub-native.
+sections only. OpenSpec publishes to GitHub in one direction. Issue edits never
+update specifications. Assignment, relationships and scheduling remain GitHub-native.
