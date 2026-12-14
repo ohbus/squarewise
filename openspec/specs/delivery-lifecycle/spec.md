@@ -8,7 +8,8 @@ Define the end-to-end OpenSpec and GitHub Project contribution lifecycle verific
 ### Requirement: #86 Verified delivery lifecycle
 
 The coordinator SHALL retain the fallback until a test issue demonstrates
-automatic intake, review, publication, completion and archival.
+automatic intake, review, publication, completion, reopening from Done to
+Ready with readiness review, and archival.
 
 #### Scenario: An accepted change is archived
 

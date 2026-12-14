@@ -11,11 +11,11 @@
 
 ### Acceptance criteria
 
-- [x] Verify automatic intake in Backlog, readiness assessment and assignment.
+- [ ] Verify automatic intake in Backlog, readiness assessment and assignment.
 - [x] Review the preview and merge via a PR after all required checks pass.
 - [x] Confirm publication preserves the contributor note and repeated sync is a no-op.
 - [x] Demonstrate close to Done and reopen to Ready after readiness review.
-- [x] Verify archive link refresh, accepted specification and completed card archival.
+- [ ] Verify archive link refresh, accepted specification and completed card archival.
 
 ### Validation commands
 
