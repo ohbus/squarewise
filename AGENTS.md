@@ -1,5 +1,23 @@
 # Working agreement
 
+## Protected master
+
+Never edit, generate, commit, rebase, merge or cherry-pick on master. Fetch
+`git fetch origin master`, then use `git switch -c <prefix>/<task> origin/master`.
+Use a separate worktree for unrelated edits. Verify `git branch --show-current`
+before every progress update and commit.
+
+## OpenSpec lifecycle
+
+Every engineering change requires a GitHub issue and a proportional OpenSpec
+proposal, including fixes, tooling, dependencies, tests and documentation.
+Verify existing behavior against code, contracts and tests when first touching
+a capability. Document that baseline separately from the proposed delta.
+Review scope, dependencies and owned paths before assignment. Implement the
+tasks, review the rendered issue, pass strict validation and attach evidence.
+After acceptance publish verified requirements and archive the change.
+Use Refs for partial work and Closes only for complete acceptance.
+
 ## Fresh-session context protocol
 
 Before changing files, every new agent session must load the repository context in
@@ -73,7 +91,7 @@ state, and contracts control externally visible behavior.
 | Work status, assignment, priority, schedule | Mapped GitHub issue and `Squarewise Delivery` after cutover; registry/board before cutover | Update the active authority before work starts and when execution state changes |
 | Durable task specification and acceptance | Linked OpenSpec proposal, design, capability specifications, and task list; `docs/tasks/details/` remains the synchronized implementation record for migrated history without a linked change | Keep durable requirements and acceptance in precedence order, and refresh the GitHub issue projection when they change |
 | Task identifier and mutable execution state | GitHub issue and `Squarewise Delivery` after cutover; `docs/tasks/registry.yaml` and `docs/tasks/board.md` before cutover | Keep identifiers, status, ownership, dependencies, and mapping synchronized |
-| Verification history | `docs/tasks/progress.md` | Record commands, evidence, limitations, and commit hashes for every completed increment |
+| Verification history | Coordinator ledger before cutover, then GitHub issues, PRs, CI and OpenSpec archives | Include commands, results, limitations and commit SHA |
 | Test policy | `docs/quality/` and `tests/` | Add meaningful tests for public behavior and update acceptance evidence |
 | Operations and local development | `infra/`, `Makefile`, `docs/operations/` | Keep clone-and-run workflows and version references synchronized |
 
@@ -85,8 +103,10 @@ unrepresented requirement; an issue projection cannot demote or remove it. After
 cutover, GitHub is the execution state machine for mutable status, ownership,
 dependencies, and schedule; before cutover, the registry and board own those
 fields. GitHub issue bodies project the linked OpenSpec and must be refreshed
-when it changes. The progress ledger is the evidence log, and task detail files
-preserve synchronized implementation notes and migrated history.
+when it changes. After cutover freeze the registry, board, details and ledger as
+history. All legacy write instructions apply only before cutover. Register
+new work by issue number in the fallback board until then. Never allocate a
+new legacy ID.
 
 ## End-of-task protocol
 
@@ -100,8 +120,8 @@ Before reporting completion:
 - Ensure all new and touched public classes, interfaces, functions, endpoints,
   and non-trivial domain logic have structured Javadoc/KDoc doc comments (`/** ... */`)
   specifying intent, parameters, return types, invariants, and edge cases.
-- Ask the coordinator to update the active GitHub issue/Project and durable task
-  records if you are not the coordinator; never edit shared tracking directly.
+- Ask the coordinator to update the fallback board and records before cutover,
+  or GitHub and the Project afterwards. Never edit shared tracking as a delegate.
 - Run the task's declared validation commands and record exact results.
 - Review the diff for unrelated files, generated artifacts, credentials, and
   duplicated dependency versions.
@@ -112,11 +132,8 @@ Before reporting completion:
 
 ## Delivery order
 
-Write and review the documentation, API contracts, implementation task details,
-and task registry before creating application/build scaffolding. The coordinator
-records the documentation gate in `docs/tasks/registry.yaml`. Product feature
-implementation is a later milestone; the initial execution delivers reviewed
-contracts and a verified scaffold with a reserved UI workspace.
+Review scope, architecture and contracts before implementation. Published
+OpenSpec capabilities define accepted behavior. Contracts own public schemas.
 
 ## Task tracking and parallel work
 

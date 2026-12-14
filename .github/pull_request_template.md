@@ -2,7 +2,11 @@
 
 <!-- What problem does this change solve? Link the registered task or issue. -->
 
-Closes #
+<!-- Use Refs #123 for partial work or Closes #123 after full acceptance. -->
+
+Issue link and completion scope
+
+OpenSpec change and tasks
 
 ## Changes
 
@@ -30,7 +34,7 @@ Closes #
 
 ## Checklist
 
-- [ ] I linked a registered task or issue and kept the change within its owned scope.
+- [ ] I linked the issue and OpenSpec change and kept the change within its owned scope.
 - [ ] I reviewed the [Code of Conduct](https://github.com/ohbus/squarewise/blob/master/CODE_OF_CONDUCT.md) and [contribution guide](https://github.com/ohbus/squarewise/blob/master/CONTRIBUTING.md).
 - [ ] I updated affected contracts and documentation in the same change.
 - [ ] I added or updated meaningful tests for observable behavior.

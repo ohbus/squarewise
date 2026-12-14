@@ -55,7 +55,7 @@ uv run --frozen --no-build python tools/contracts/validate_public_surface.py
 uv run --frozen --no-build yamllint -d "{extends: relaxed, rules: {truthy: disable, line-length: disable}}" .github
 make workflow-validate
 make python-typecheck
-python3 -m unittest tests.tools.test_required_ci_gate
+uv run --frozen --no-build python -m unittest tests.tools.test_required_ci_gate
 git diff --check
 ```
 

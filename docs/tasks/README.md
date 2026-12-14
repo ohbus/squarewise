@@ -31,22 +31,18 @@ cutover complete, agents must read live state from the GitHub issue and Project.
 
 ## GitHub workflow
 
-The Project uses five statuses: Backlog, Ready, In progress, In review, and Done.
-Triage is a label and saved view, not another status. Rejected work uses GitHub's
-`not planned` close reason.
+Use [Start Here](https://github.com/users/ohbus/projects/4) for available
+work, Delivery for Status, My Work for assignments and Maintainer for triage.
+See [Project setup](github-project-setup.md). Use native parents and blockers.
+Reserve the blocked label for external dependencies. Use Refs for partial
+work and Closes only after acceptance.
 
-The delivery board uses Status columns and a multi-select Workstream field, so
-cross-cutting items can appear in every relevant stream. Repository `area:*`
-labels are not used because they would duplicate Project state. The Backlog
-table provides the Jira-style overview of Backlog and Ready work with native
-parent/sub-issue hierarchy. The board does not enforce WIP limits. Native
-blocked-by relationships, or a `blocked` label for external blockers, keep
-stalled work visible.
-
-Large outcomes use parent epic issues, executable work uses child issues, and
-GitHub blocking relationships represent active dependencies. Pull requests link
-their issue with `Closes` only when the complete acceptance criteria are met;
-partial increments use `Refs`.
+Before cutover the coordinator registers new work by GitHub number on the
+fallback board with a linked OpenSpec proposal. After cutover this directory
+is frozen. GitHub owns issue identity, discussion and assignment. Project
+owns status and priority. OpenSpec changes own proposals and tasks, published
+specifications own accepted behavior, and contracts own public schemas.
+Store evidence in issues, PRs, CI and OpenSpec archives after cutover.
 
 ## Migration boundary
 

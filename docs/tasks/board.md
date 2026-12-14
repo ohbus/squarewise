@@ -361,3 +361,9 @@ This workstream manages the six-digit `DM-L-C-EE` domain/module error-code stand
 | ID | Owner | Status | Deliverable |
 | --- | --- | --- | --- |
 | [OPS-35](details/OPS-35.md) | coordinator | in_progress | Verify Gradle 9.9.4, pgJDBC 42.7.15, and Spotless 8.12.0 with Kotlin 2.4.21 |
+
+## GitHub-numbered work during transition
+
+| Issue | Owner | State | Scope |
+| --- | --- | --- | --- |
+| [#86](https://github.com/ohbus/squarewise/issues/86) | coordinator | in_progress | Verify the delivery lifecycle under DOC-28 using verify-delivery-lifecycle |
