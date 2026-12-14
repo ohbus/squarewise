@@ -5,8 +5,20 @@ context: |
   All artifacts must be written in en.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
+  Use GitHub issues for identity and native dependencies. Verify touched
+  behavior against implementation, tests and contracts before proposing deltas.
+  Use an issue-specific requirement, scenario, design and task checklist.
+
+rules:
+  proposal:
+    - Link the issue and explain compatibility and exclusions.
+  specs:
+    - "Use ### Requirement: #123 Title and a WHEN/THEN scenario per issue."
+  design:
+    - "Use ## #123 per issue, followed by ## Risk, compatibility and rollback."
+  tasks:
+    - "Use ## #123 Title with ### Dependencies, ### Owned paths, ### Acceptance criteria and ### Validation commands."
+
 # Example:
 #   rules:
 #     proposal:

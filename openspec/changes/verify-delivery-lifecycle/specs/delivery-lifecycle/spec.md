@@ -1,0 +1,12 @@
+## ADDED Requirements
+
+### Requirement: #86 Verified delivery lifecycle
+
+The coordinator SHALL retain the fallback until a test issue demonstrates
+automatic intake, review, publication, completion and archival.
+
+#### Scenario: An accepted change is archived
+
+- **WHEN** a reviewed archive lands on master
+- **THEN** the issue references the archive and retains contributor notes
+- **AND** synchronization leaves issue state unchanged

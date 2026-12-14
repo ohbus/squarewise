@@ -23,39 +23,6 @@
 - [x] 1.8 Define the acceptance-parity gate, preserve task-detail authority for
   unmigrated criteria, and map legacy OPS-20 to the linked umbrella change.
 
-## 2. CI and delivery (#22, #27)
-
-- [ ] 2.1 Preserve changed-scope selection, reverse dependents, E2E selection,
-  and the stable Required CI gate as the acceptance boundary.
-- [ ] 2.2 Record local and hosted workflow evidence without claiming full-master
-  verification from a selective PR run.
-
-## 3. Error-contract rollout (#21, #28–#32)
-
-- [ ] 3.1 Execute the dependency chain #28 → #29 → #30 → #31 → #32.
-- [ ] 3.2 Keep API v1 symbolic compatibility while measuring performance,
-  staging additive fields, removing legacy infrastructure, and documenting any
-  future numeric-code decision.
-- [ ] 3.3 Attach reviewed reports and rollback evidence to the corresponding
-  GitHub issues before changing their live state.
-
-## 4. Production readiness (#20, #23–#26)
-
-- [ ] 4.1 Complete #23 release-gate evidence before its children #24–#26.
-- [ ] 4.2 Keep local Docker evidence separate from production-like capacity,
-  failover, restore, security, rate-limit, and WebSocket evidence.
-- [ ] 4.3 Record the final #20 readiness decision only after every child meets
-  its acceptance criteria.
-
-## 5. Dev Container onboarding (#35–#45)
-
-- [ ] 5.1 Collect independent reports for #36–#44 using the required environment,
-  SHA, results, timings, sanitized findings, and conclusion format.
-- [ ] 5.2 Reconcile duplicate findings and publish focused defect issues where
-  needed.
-- [ ] 5.3 Complete #45 only after all nine child reports are available and the
-  documentation/readiness decision is recorded.
-
 ## 6. PR #73 implementation and verification
 
 - [x] 6.1 Serialize concurrent Reactor unicast sink emissions in
@@ -73,3 +40,9 @@ This alignment is complete when the umbrella OpenSpec validates, PR #73 has no
 actionable unresolved review comments, hosted required checks pass, and all 26
 issue bodies link to the same canonical change. The backlog issues themselves
 remain open until their own implementation/evidence gates are satisfied.
+
+## Transfer after #74
+
+Sections 2–5 continue in the focused changes for #20–#45. Original proposals
+are retained in transferred/ for historical review. Only verified BFF behavior
+is published by this archive. No backlog implementation is marked complete.

@@ -5,5 +5,5 @@
 
 ## 2. Verification
 
-- [ ] 2.1 Verify the Java 25 build, four boot JARs, PostgreSQL integration, contracts and SBOM.
-- [ ] 2.2 Verify hosted PR CI, JVM coverage and Java/Kotlin CodeQL.
+- [x] 2.1 Verify the Java 25 build, four boot JARs, PostgreSQL integration, contracts and SBOM.
+- [x] 2.2 Verify hosted PR CI, JVM coverage and Java/Kotlin CodeQL.

@@ -1717,3 +1717,47 @@ until API and E2E journey tests exercise it through public interfaces.
 | 2026-12-01 | Issue #68 / PR #69 | Restored Spring Boot 4.2 RabbitMQ AMQP 0.9 support by replacing the generic AMQP starter with the explicit RabbitMQ starter across Accounts, BFF, Expense Core, and Notifications; regenerated locks; recorded the release-note/deprecation audit in OpenSpec; and addressed the follow-up workflow review findings. | `./gradlew testClasses --warning-mode=all` and `./gradlew test check jacocoTestReport bootJar --no-daemon --console=plain` passed; `openspec validate spring-boot-42-rabbitmq-migration --strict`, `make contracts`, `make python-typecheck`, `make workflow-validate`, `make compose-config`, `make sbom-validate`, `make security-hygiene`, and `git diff --check` passed; `make acceptance-live` passed all ten QA-04/QA-05 journeys (QA-CONTRACTS, QA-HEALTH, group-expense-settlement, offline replay, GraphQL/WebSocket resync, QA05-ROLLBACK, QA05-CONCURRENCY, QA05-AUTHORIZATION, QA05-BFF-FANOUT, and QA05-RECOVERY) after equivalent local Keycloak persona provisioning. `tests/e2e/acquire_local_tokens.sh` could not run on macOS built-in Bash 3.2 because it uses `readarray`; the equivalent provisioning was used and the failed helper was not claimed as passed. Local Sonar was unavailable because repository authentication was not configured; hosted checks remain CI-owned. | `40d34f76`, `dd6c712f`, `ff8afd4b`, `ae36333c`, `2a3ea85d`, `56ed84fc`, `4c627a47`, `b4319cd0` |
 
 
+
+## 2026-12-14 — DOC-28 reconciliation (#33, #34)
+
+718cb761 reconciles 15 records. Inspected gh pr view 79,
+gh pr checks 79, gh pr view 78 and GitHub REST/GraphQL snapshots (26 issues,
+22 cards, eight views, nine resolved #74 threads). Strict OpenSpec validation,
+openspec doctor --json, make contracts workflow-validate python-typecheck
+license-validate, the three tests.tools.test_required_ci_gate tests via
+uv run --frozen --no-build python -m unittest and git diff --check passed.
+The timeout output is a negative test. Hosted migration acceptance remains open.
+
+Review correction for 718cb761. gh pr view 58 and gh api repos/ohbus/squarewise
+confirm GitHub license detection but no recorded ownership attestation. #79
+does not exercise fork permissions. DOC-29 and QA-11 remain in progress.
+
+## 2026-12-14 — DOC-28 governance and Project verification
+
+Commit a9e83694 updates contribution rules and the #86 rehearsal. On this
+branch openspec validate --all --strict passed four items, doctor reported
+healthy, make contracts workflow-validate python-typecheck passed (76 files),
+the three Required CI tests and git diff --check passed. PR #19 review threads
+were already resolved (paginated GraphQL reviewThreads query).
+
+Project 4 now lists all original 26 issues, with eight historical PR cards
+archived. GraphQL confirmed four views in order and Delivery grouped vertically
+by Status. REST ruleset 23682718 enforces resolved conversations and Actions
+Required CI alongside CodeQL, one approval and PR-only owner bypass. Native
+auto-add did not attach #86 during observation. gh project item-add attached
+it manually and gh issue view 86 --json projectItems confirmed automatic
+Backlog status. Hosted publication, reopen and timed archival remain pending.
+
+## 2026-12-14 — DOC-28 publisher integration
+
+PR #85 at 67fde26b passed all three hosted E2E streams, the aggregate gate and
+Required CI in run 49266401487. SonarCloud separately flagged on-demand npm
+lifecycle scripts. Commit 83db78fa disables them and rejects missing accepted
+issue mappings. Local npm installation encountered a certificate-chain error.
+The installed CLI validated all 18 items at 739e665f, doctor reported healthy,
+make contracts workflow-validate python-typecheck e2e passed (78 typed files),
+and uv run --frozen --no-build python -m unittest tests.tools.test_required_ci_gate
+tests.tools.test_openspec_issues passed seven tests. git diff --check origin/master
+passed. Read-only preview rendered 27 issues, including #86. All 26 exported
+bodies passed migration and repeat rendering without duplicate acceptance
+headings. Await hosted rerun, independent approval and post-merge evidence.

@@ -1,0 +1,24 @@
+name: Refresh accepted issue specifications
+on:
+  push:
+    branches: [master]
+    paths: ['openspec/**', 'tools/ci/openspec_issues.py', '.github/workflows/openspec-publish.yml']
+  workflow_dispatch: {}
+permissions: {}
+concurrency:
+  group: openspec-publisher
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'ohbus/squarewise' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false, ref: master }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --frozen --no-build python tools/ci/openspec_issues.py ${{ github.event_name == 'push' && 'publish' || 'reconcile' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
