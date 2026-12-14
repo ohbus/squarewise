@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "execution_tracking": {
-    "cutover_status": "pending_project_setup",
+    "cutover_status": "complete",
     "target_authority": "github",
     "repository": "ohbus/squarewise",
     "project_url": "https://github.com/users/ohbus/projects/4",

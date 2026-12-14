@@ -1,5 +1,10 @@
 # Task board
 
+> **Historical Record (Frozen)**: `registry.yaml.execution_tracking.cutover_status`
+> is `complete`. Live execution, status, assignment, and scheduling now live in
+> GitHub Issues and the [Squarewise Delivery](https://github.com/users/ohbus/projects/4)
+> project. Do not create new local task IDs here.
+
 The coordinator owns this migration snapshot and `registry.yaml`. Live execution
 will move to the mapped GitHub issues and `Squarewise Delivery` project when
 `registry.yaml.execution_tracking.cutover_status` becomes `complete`. Until then,
