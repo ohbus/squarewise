@@ -79,9 +79,12 @@ def render(change: Path, tasks: str, number: int) -> str:
     return "\n\n".join([f"## Acceptance criteria\n\n{acceptance}", *details])
 
 
-def projections(root: Path = Path("openspec/changes")) -> dict[int, str]:
+def projections(root: Path = Path("openspec/changes"), *, pr_body: str | None = None) -> dict[int, str]:
     """Discover active and archived issue mappings, rejecting ambiguous ownership."""
     result: dict[int, str] = {}
+    visible = re.sub(r"<!--.*?-->", "", pr_body or "", flags=re.S)
+    references = set(re.findall(r"(?i)\b(?:refs|closes)\s+#([1-9]\d*)\b", visible))
+    linked = False
     for path in sorted(root.glob("**/tasks.md")):
         tasks = path.read_text()
         matches = list(re.finditer(r"^## #([1-9]\d*) .+$", tasks, re.M))
@@ -89,12 +92,17 @@ def projections(root: Path = Path("openspec/changes")) -> dict[int, str]:
             raise ValueError(f"{path} lacks issue mapping")
         for index, match in enumerate(matches):
             number = int(match[1])
+            change = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.parent.name)
+            if match[1] in references and re.search(rf"(?<![\w-]){re.escape(change)}(?![\w-])", visible):
+                linked = True
             if number in result:
                 raise ValueError(f"duplicate mapping #{number}")
             end = matches[index + 1].start() if index + 1 < len(matches) else len(tasks)
             result[number] = render(path.parent, tasks[match.end():end], number)
     if not result:
         raise ValueError("no issue mappings")
+    if pr_body is not None and not linked:
+        raise ValueError("PR body must include Refs #123 or Closes #123 and the corresponding OpenSpec change")
     return result
 
 
@@ -124,7 +132,7 @@ def main() -> None:
     if write and not trusted():
         raise SystemExit("writes require the trusted master workflow")
     failed = False
-    rendered = projections()
+    rendered = projections(pr_body=os.getenv("OPENSPEC_PR_BODY") if operation == "preview" else None)
     if operation != "validate":
         accepted = subprocess.check_output([
             "gh", "api", "--paginate", f"repos/{REPO}/issues?labels=openspec&state=open&per_page=100",

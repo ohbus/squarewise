@@ -43,13 +43,16 @@ class IssueTests(unittest.TestCase):
                 for n in (1, 2)
             )
             (change / "tasks.md").write_text(tasks)
-            result = projections(root)
+            result = projections(root, pr_body="Refs #1, example")
+            for body in ("", "Refs #3 example", "Refs #1 unrelated-example", "<!-- Refs #1 example -->"):
+                with self.assertRaisesRegex(ValueError, "PR body"):
+                    projections(root, pr_body=body)
             self.assertEqual(set(result), {1, 2})
             self.assertIn("Verify 1", result[1])
             self.assertNotIn("Verify 2", result[1])
             (root / "archive").mkdir()
             archived = change.rename(root / "archive/2026-12-14-example")
-            self.assertIn("archive/2026-12-14-example", projections(root)[2])
+            self.assertIn("archive/2026-12-14-example", projections(root, pr_body="Closes #2 example")[2])
             (archived / "tasks.md").write_text(tasks.replace("- [ ] Verify 1", ""))
             with self.assertRaises(ValueError):
                 projections(root)

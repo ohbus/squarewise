@@ -314,7 +314,9 @@ A complete configuration catalog and policy matrix is documented in
 The reusable lint job runs strict validation, publisher tests, mapping checks
 and a read-only PR preview. For a local preview with authenticated GitHub CLI,
 run `uv run --frozen --no-build python tools/ci/openspec_issues.py preview`.
-The job summary shows changed projections. A conflict fails the job.
+The PR body must name a change and identify its mapped issue with
+`Refs #123` or `Closes #123`. Template comments do not count. Editing the PR
+body reruns verification. The job summary shows changed projections. A conflict fails the job.
 
 Each accepted issue has a `## #123 Title` section in tasks.md with third-level
 Dependencies, Owned paths, Acceptance criteria (checkboxes) and Validation
