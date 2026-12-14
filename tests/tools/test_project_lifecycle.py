@@ -65,3 +65,12 @@ class ProjectLifecycleTests(unittest.TestCase):
             main()
             main()
             run.assert_called_once_with(gh_operation(["add", "issue-id"]), check=True)
+
+    def test_graphql_mutations(self) -> None:
+        """Use Project mutations for add, archive and restore operations."""
+        for action, identifier, variable in (("add", "issue-id", "contentId"),
+                                              ("archive", "item-id", "itemId"),
+                                              ("restore", "item-id", "itemId")):
+            operation = gh_operation([action, identifier])
+            self.assertEqual(operation[:3], ["gh", "api", "graphql"])
+            self.assertIn(f"{variable}={identifier}", operation)
