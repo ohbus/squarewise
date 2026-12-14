@@ -6,41 +6,18 @@ project `Squarewise Delivery`.
 
 ## Project
 
-Create the Project with **Start from scratch → Board**, make it public, and link
-the repository. Add these fields:
+Keep [Squarewise Delivery](https://github.com/users/ohbus/projects/4).
+Start Here is the landing table for Ready, open, unassigned issues without
+external blockers. Delivery uses Backlog, Ready, In Progress, In Review and
+Done columns without mandatory grouping. My Work filters by @me. Maintainer
+shows priority P0–P3, labels, assignments, release milestone, parent,
+sub-issue progress, linked PRs and optional Workstream. Preserve hidden
+Size, Iteration and Target Date values. Review PRs in GitHub Pull Requests.
 
-| Field | Type | Values |
-| --- | --- | --- |
-| Status | Single select | Backlog, Ready, In progress, In review, Done |
-| Priority | Single select | P0, P1, P2, P3 |
-| Workstream | Multi select | Accounts, Expense Core, Notifications, BFF, Platform, Operations, Security, Quality, Contracts, Docs |
-| Size | Single select | XS, S, M, L |
-| Iteration | Iteration | Two-week iterations created only when scheduled |
-| Target date | Date | No default |
-
-Do not create a Task ID field. Existing repository task IDs are deprecated
-migration aliases, and new work uses its GitHub issue number. Select every
-relevant Workstream value for cross-cutting work.
-
-Configure views:
-
-1. `Inbox`: table filtered to `label:needs-triage`.
-2. `Backlog`: table filtered to `Status:Backlog,Ready`, grouped by Workstream,
-   sorted by Priority, with parent/sub-issue hierarchy enabled.
-3. `Delivery`: board with Status columns, grouped by Workstream; do not enforce
-   column limits.
-4. `Current iteration`: table filtered to the current iteration, grouped by
-   assignee and sorted by Priority.
-5. `Blocked`: table filtered to `label:blocked`.
-6. `Roadmap`: roadmap using Iteration or Target date, grouped by milestone.
-7. `Review queue`: table filtered to open pull requests.
-
-Create saved table views for useful Workstream combinations when the delivery
-board would otherwise be too dense.
-
-Enable built-in workflows to add open issues and pull requests, set newly added
-items to Backlog, set closed/merged items to Done, set reopened issues to Ready,
-and archive Done items after fourteen days.
+Add new issues to Backlog, confirm scope and blockers before Ready, move
+assigned work to In Progress and submitted reports or PRs to In Review.
+Move closed issues to Done. Recheck readiness when reopening, returning
+ready work to Ready. Archive completed items after 14 days.
 
 ## Labels and milestone
 
@@ -55,8 +32,7 @@ Rename compatible default labels and create only this repository taxonomy:
 Do not create status, priority, or workstream labels; those values belong to the
 Project. Create one milestone named `Production readiness` without a due date.
 
-Apply `type:epic` to issues #20–#22 and `type:task` to issues #23–#33. Add
-#20–#33 to the Project, then set Status and Workstream values there.
+Include every open issue. Keep native issue types and existing assignments.
 
 ## Native hierarchy and dependencies
 
@@ -68,9 +44,9 @@ Convert the existing body links into native relationships:
 - #23 blocks #24, #25, and #26.
 - #28 blocks #29; #29 blocks #30; #30 blocks #31; #31 blocks #32.
 
-Assign the `Production readiness` milestone to #20, #21, and their current
-children. Leave #22, #27, #32, and #33 without that milestone unless their
-acceptance is explicitly added to the release gate.
+- Parent #35 has children #36–45. #36–44 block #45.
+
+Assign Production readiness to #20, #21, #23–26 and #28–31 only.
 
 ## Repository and ruleset settings
 
@@ -82,12 +58,9 @@ update the default-branch ruleset:
 
 - Keep deletion and non-fast-forward protection.
 - Require a pull request and one approval.
-- Dismiss stale approvals after new commits.
-- Require approval of the latest reviewable push.
-- Require all review conversations to be resolved.
-- Require the branch to be current before merge.
-- Require `Pull request verification (reusable) / Required CI` from GitHub Actions.
-- Change the owner's bypass mode from always to pull-request-only.
+- Require resolved review conversations, CodeQL and the GitHub Actions
+  `Pull request verification (reusable) / Required CI` result.
+- Preserve owner bypass only through a pull request.
 
 Do not enable a merge queue or require CODEOWNERS approval while the repository
 has only one permanent maintainer.
@@ -97,7 +70,7 @@ has only one permanent maintainer.
 Record the Project URL in `registry.yaml.execution_tracking.project_url` and set
 `cutover_status` to `complete` only after:
 
-- all eleven mapped task issues and three epics are present in the Project;
+- all open issues are present in the Project;
 - fields, views, automations, hierarchy, dependencies, labels, and milestone are
   configured;
 - the stable required check has completed and the ruleset requires it; and

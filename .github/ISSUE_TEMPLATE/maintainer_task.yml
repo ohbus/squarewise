@@ -54,6 +54,11 @@ body:
       description: Cover public contracts, data, security/privacy, operations, and rollback where applicable.
     validations:
       required: true
+  - type: input
+    id: change
+    attributes:
+      label: Proposed OpenSpec change
+      description: Link the proposal or name the change to prepare during triage.
   - type: checkboxes
     id: checks
     attributes:

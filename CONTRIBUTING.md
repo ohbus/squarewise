@@ -11,7 +11,7 @@ Squarewise is a documentation-first, tracker-driven, modular Kotlin/Spring appli
 - [How to Contribute](#how-to-contribute)
   - [Reporting Bugs & Security Issues](#reporting-bugs--security-issues)
   - [Suggesting Enhancements](#suggesting-enhancements)
-  - [Working Agreement & Task Registry](#working-agreement--task-registry)
+  - [Working Agreement & Delivery Tracking](#working-agreement--delivery-tracking)
   - [License and contribution rights](#license-and-contribution-rights)
 - [Development Setup](#development-setup)
   - [Prerequisites](#prerequisites)
@@ -65,17 +65,20 @@ Before building a major new capability or changing service boundaries:
    implications.
 
 ### Working Agreement & Delivery Tracking
-Squarewise operates under a strict documentation-first workflow:
-- Live status, assignment, priority, iteration, milestones, and blockers move to
-  mapped GitHub issues and the `Squarewise Delivery` project after the DOC-28
-  cutover recorded in [`docs/tasks/registry.yaml`](docs/tasks/registry.yaml).
-- Migrated task specifications remain under [`docs/tasks/details/`](docs/tasks/details/),
-  with deprecated historical IDs and issue mappings in the registry. New work
-  uses its GitHub issue number and issue body instead of allocating a local ID.
-- Verified implementation evidence is logged in [`docs/tasks/progress.md`](docs/tasks/progress.md).
-- The authority boundary and migration rules are documented in
-  [`docs/tasks/README.md`](docs/tasks/README.md).
-- Read [`docs/working-agreement.md`](docs/working-agreement.md) for full context on our execution protocol.
+
+Open [Start Here](https://github.com/users/ohbus/projects/4), choose a Ready
+issue and request assignment. Read its linked OpenSpec tasks and dependencies.
+Reporters can use the public forms directly. Maintainers triage reports and
+agree on an OpenSpec proposal before work starts, including documentation,
+testing, dependency and infrastructure changes.
+
+When touching existing behavior, verify it against tests, code and contracts,
+then document the baseline and proposed change separately. Run
+`openspec validate --all --strict` and the issue checks. Include the issue,
+change name, compatibility, scope and evidence in the PR. Use `Refs #123`
+for partial work or `Closes #123` for full acceptance. Address review feedback.
+Maintainers publish accepted specifications and archive completed changes.
+No Project administration or legacy tracking edits are needed to contribute.
 
 ### License and contribution rights
 
@@ -137,9 +140,8 @@ make doctor
   - `docs/<doc-update>` for documentation updates
 
 ```sh
-git checkout master
-git pull origin master
-git checkout -b feat/my-new-feature
+git fetch origin master
+git switch -c feat/my-new-feature origin/master
 ```
 
 ### 2. Pre-Implementation Planning

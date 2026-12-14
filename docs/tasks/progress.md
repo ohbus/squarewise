@@ -1731,3 +1731,19 @@ The timeout output is a negative test. Hosted migration acceptance remains open.
 Review correction for 718cb761. gh pr view 58 and gh api repos/ohbus/squarewise
 confirm GitHub license detection but no recorded ownership attestation. #79
 does not exercise fork permissions. DOC-29 and QA-11 remain in progress.
+
+## 2026-12-14 — DOC-28 governance and Project verification
+
+Commit a9e83694 updates contribution rules and the #86 rehearsal. On this
+branch openspec validate --all --strict passed four items, doctor reported
+healthy, make contracts workflow-validate python-typecheck passed (76 files),
+the three Required CI tests and git diff --check passed. PR #19 review threads
+were already resolved (paginated GraphQL reviewThreads query).
+
+Project 4 now lists all original 26 issues, with eight historical PR cards
+archived. GraphQL confirmed four views in order and Delivery grouped vertically
+by Status. REST ruleset 23682718 enforces resolved conversations and Actions
+Required CI alongside CodeQL, one approval and PR-only owner bypass. Native
+auto-add did not attach #86 during observation. gh project item-add attached
+it manually and gh issue view 86 --json projectItems confirmed automatic
+Backlog status. Hosted publication, reopen and timed archival remain pending.

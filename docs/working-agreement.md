@@ -7,8 +7,11 @@
 This repository is documentation-first and tracker-driven. After the DOC-28
 cutover, mapped GitHub issues and the `Squarewise Delivery` project are the live
 execution state machine. Until then, the registry and board remain the fallback.
-Task details are scoped specifications and the progress ledger is the evidence
-log. Code, CI, and operations must agree with those sources.
+Before cutover the coordinator records fallback evidence. After cutover,
+freeze board, registry, details and ledger. Use GitHub for issue identity,
+relationships and discussion and Project for priority and status. Every change
+requires a reviewed OpenSpec proposal. Backfill verified behavior when touched,
+validate contracts first and publish accepted capabilities on archive.
 
 ## Starting in the middle of work
 
@@ -52,14 +55,11 @@ delegating it and record the handoff.
 
 ## Completing an increment
 
-Run the task's declared checks and record exact results, limitations, and the
-commit hash in `docs/tasks/progress.md`. Review the diff for unrelated files,
-duplicate versions, stale documentation, and principle violations. Commit one
-coherent increment with a descriptive message. The coordinator alone updates
-shared GitHub Project state, `docs/tasks/registry.yaml`, and the fallback board.
-After cutover, status changes belong only in GitHub; evidence still belongs in
-the progress ledger. Leave the tree clean unless a documented handoff says
-otherwise.
+Run the declared checks, review scope and commit a coherent increment.
+Record commands, results, limitations and SHA in the issue and PR. Before
+cutover the coordinator maintains the fallback board and progress ledger.
+After cutover use GitHub, CI and OpenSpec archives exclusively for evidence.
+Leave the tree clean unless a handoff documents otherwise.
 
 ## Source-of-truth order
 
