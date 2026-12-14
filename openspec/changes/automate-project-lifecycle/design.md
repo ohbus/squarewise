@@ -8,5 +8,6 @@ again before archival. Keep a dry run for local inspection.
 ## Risk, compatibility and rollback
 
 Disable the reconciliation workflow to stop writes. Restore a card with
-`gh project item-archive 4 --owner @me --id ITEM_ID --undo`.
+the GraphQL `unarchiveProjectV2Item` mutation with Project 4's item ID and
+`PVT_kwHOAMrO1s4BoZDK`.
 Never export a developer's personal CLI login to Actions.

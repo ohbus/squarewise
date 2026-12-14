@@ -90,5 +90,6 @@ and public issue read access. Never copy a personal CLI session to Actions.
 Preview with `uv run --no-project python tools/ci/project_lifecycle.py`.
 Dispatch with `gh workflow run project-lifecycle.yml --ref master`, inspect
 the run and repeat the preview to verify no further changes are planned.
-Disable the workflow to stop reconciliation. To undo an archive use
-`gh project item-archive 4 --owner @me --id ITEM_ID --undo`.
+Disable the workflow to stop reconciliation. To undo an archive use the
+GraphQL unarchive mutation with Project 4's item ID and the Project ID
+`PVT_kwHOAMrO1s4BoZDK`.
