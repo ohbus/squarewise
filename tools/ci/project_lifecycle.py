@@ -67,10 +67,10 @@ def command(issue: Issue, now: datetime) -> list[str]:
     card = issue["card"]
     if card is None:
         if issue["state"] == "OPEN":
-            return ["item-add", "4", "--owner", "ohbus", "--url",
+            return ["item-add", "4", "--owner", "@me", "--url",
                     f"https://github.com/{REPO}/issues/{issue['number']}"]
         return []
-    archive = ["item-archive", "4", "--owner", "ohbus", "--id", card["id"]]
+    archive = ["item-archive", "4", "--owner", "@me", "--id", card["id"]]
     if card["isArchived"]:
         return [*archive, "--undo"] if issue["state"] == "OPEN" else []
     closed = issue["closedAt"]

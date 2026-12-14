@@ -8,5 +8,5 @@ again before archival. Keep a dry run for local inspection.
 ## Risk, compatibility and rollback
 
 Disable the reconciliation workflow to stop writes. Restore a card with
-`gh project item-archive 4 --owner ohbus --id ITEM_ID --undo`.
+`gh project item-archive 4 --owner @me --id ITEM_ID --undo`.
 Never export a developer's personal CLI login to Actions.
