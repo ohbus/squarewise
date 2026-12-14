@@ -9,9 +9,12 @@ from typing import TypedDict
 
 REPO = "ohbus/squarewise"
 PROJECT = "PVT_kwHOAMrO1s4BoZDK"
+ADD_MUTATION = "mutation($projectId:ID!,$contentId:ID!){addProjectV2ItemById(input:{projectId:$projectId,contentId:$contentId}){item{id}}}"
+ARCHIVE_MUTATION = "mutation($projectId:ID!,$itemId:ID!){archiveProjectV2Item(input:{projectId:$projectId,itemId:$itemId}){item{isArchived}}}"
+RESTORE_MUTATION = "mutation($projectId:ID!,$itemId:ID!){unarchiveProjectV2Item(input:{projectId:$projectId,itemId:$itemId}){item{isArchived}}}"
 SNAPSHOT = """
 fragment Snapshot on Issue {
-  number state closedAt
+  id number state closedAt
   projectItems(first: 100, includeArchived: true) {
     nodes {
       id isArchived project { id }
@@ -40,7 +43,7 @@ query($number: Int!) {
 }
 """ + SNAPSHOT
 FILTER = """
-{number, state, closedAt, card: ([.projectItems.nodes[] |
+{id, number, state, closedAt, card: ([.projectItems.nodes[] |
 select(.project.id == "PROJECT_ID") | {id, isArchived, status: .status.name}][0])}
 """.replace("PROJECT_ID", PROJECT)
 
@@ -56,6 +59,7 @@ class Card(TypedDict):
 class Issue(TypedDict):
     """Issue state and its optional Delivery card from the CLI query."""
 
+    id: str
     number: int
     state: str
     closedAt: str | None
@@ -67,17 +71,25 @@ def command(issue: Issue, now: datetime) -> list[str]:
     card = issue["card"]
     if card is None:
         if issue["state"] == "OPEN":
-            return ["item-add", "4", "--owner", "@me", "--url",
-                    f"https://github.com/{REPO}/issues/{issue['number']}"]
+            return ["add", issue["id"]]
         return []
-    archive = ["item-archive", "4", "--owner", "@me", "--id", card["id"]]
+    archive = ["archive", card["id"]]
     if card["isArchived"]:
-        return [*archive, "--undo"] if issue["state"] == "OPEN" else []
+        return ["restore", card["id"]] if issue["state"] == "OPEN" else []
     closed = issue["closedAt"]
     if (issue["state"] == "CLOSED" and card["status"] == "Done" and closed
             and datetime.fromisoformat(closed) <= now - timedelta(days=14)):
         return archive
     return []
+
+
+def gh_operation(args: list[str]) -> list[str]:
+    """Build a Project mutation without gh project scope discovery."""
+    mutation = {"add": (ADD_MUTATION, "contentId"),
+                "archive": (ARCHIVE_MUTATION, "itemId"),
+                "restore": (RESTORE_MUTATION, "itemId")}[args[0]]
+    return ["gh", "api", "graphql", "-f", f"query={mutation[0]}", "-f",
+            f"projectId={PROJECT}", "-f", f"{mutation[1]}={args[1]}"]
 
 
 def changes(now: datetime) -> dict[int, list[str]]:
@@ -109,9 +121,9 @@ def main() -> None:
             if current["number"] != number or command(current, now) != args:
                 print(f"Skipping #{number} because its state changed")
                 continue
-        print(f"#{number}: gh project {' '.join(args)}")
+        print(f"#{number}: Project {args[0]} mutation")
         if apply:
-            subprocess.run(["gh", "project", *args], check=True)
+            subprocess.run(gh_operation(args), check=True)
 
 
 if __name__ == "__main__":
