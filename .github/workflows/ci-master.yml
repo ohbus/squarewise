@@ -12,6 +12,7 @@ jobs:
   ci:
     name: Master verification (reusable)
     permissions:
+      issues: read
       contents: read
       pull-requests: read
       id-token: write

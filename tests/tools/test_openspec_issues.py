@@ -1,0 +1,65 @@
+"""Regression tests for the issue publisher's content and trust boundaries."""
+
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from tools.ci.openspec_issues import BEGIN, END, REPO, projections, synchronize, trusted
+
+
+class IssueTests(unittest.TestCase):
+    """Cover shared changes, archival, conflict handling and permissions."""
+
+    def test_round_trip(self) -> None:
+        """Repeated updates preserve notes byte for byte and reject edits."""
+        body = f"# Objective\n\n{BEGIN}\n{END}\n\n## Contributor notes\n\n  evidence\n"
+        first = synchronize(body, "original")
+        self.assertEqual(first, synchronize(first, "original"))
+        self.assertEqual(synchronize(first, "new"), synchronize(body, "new"))
+        for bad in [first.replace("original", "edit"), first + END, "unmarked", first.replace(END, "")]:
+            with self.assertRaises(ValueError):
+                synchronize(bad, "new")
+
+    def test_shared_archive(self) -> None:
+        """An archived shared change retains separate criteria and updates links."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            change = root / "example"
+            spec = change / "specs/example/spec.md"
+            spec.parent.mkdir(parents=True)
+            spec.write_text("".join(
+                f"### Requirement: #{n} Example\nIt SHALL work.\n#### Scenario: Check {n}\n"
+                for n in (1, 2)
+            ))
+            (change / "design.md").write_text(
+                "## #1\nFirst\n## #2\nSecond\n## Risk, compatibility and rollback\nRevert\n"
+            )
+            tasks = "".join(
+                f"## #{n} Example\n### Dependencies\nNone\n### Owned paths\ndocs/\n"
+                f"### Acceptance criteria\n- [ ] Verify {n}\n### Validation commands\nmake check\n"
+                for n in (1, 2)
+            )
+            (change / "tasks.md").write_text(tasks)
+            result = projections(root)
+            self.assertEqual(set(result), {1, 2})
+            self.assertIn("Verify 1", result[1])
+            self.assertNotIn("Verify 2", result[1])
+            (root / "archive").mkdir()
+            archived = change.rename(root / "archive/2026-12-14-example")
+            self.assertIn("archive/2026-12-14-example", projections(root)[2])
+            (archived / "tasks.md").write_text(tasks.replace("- [ ] Verify 1", ""))
+            with self.assertRaises(ValueError):
+                projections(root)
+
+    def test_permissions(self) -> None:
+        """A PR, fork, or non-default branch cannot enter the write path."""
+        env = dict(GITHUB_REPOSITORY=REPO, GITHUB_REF="refs/heads/master", GITHUB_EVENT_NAME="push",
+                   GITHUB_WORKFLOW_REF=f"{REPO}/.github/workflows/openspec-publish.yml@refs/heads/master")
+        with patch.dict(os.environ, env, clear=True):
+            self.assertTrue(trusted())
+            for key, value in [("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_REPOSITORY", "fork/repo"),
+                               ("GITHUB_REF", "refs/heads/topic")]:
+                with patch.dict(os.environ, {key: value}):
+                    self.assertFalse(trusted())

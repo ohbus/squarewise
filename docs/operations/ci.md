@@ -308,3 +308,34 @@ make generate-secrets
 A complete configuration catalog and policy matrix is documented in
 [`infra/local/env-secrets-matrix.example`](../../infra/local/env-secrets-matrix.example).
 
+
+## OpenSpec issue publication
+
+The reusable lint job runs strict validation, publisher tests, mapping checks
+and a read-only PR preview. For a local preview with authenticated GitHub CLI,
+run `uv run --frozen --no-build python tools/ci/openspec_issues.py preview`.
+The job summary shows changed projections. A conflict fails the job.
+
+Each accepted issue has a `## #123 Title` section in tasks.md with third-level
+Dependencies, Owned paths, Acceptance criteria (checkboxes) and Validation
+commands. Give it a matching `## #123` decision in design.md, followed by
+a shared `## Risk, compatibility and rollback` section, and a standard
+`### Requirement: #123 Title` with a scenario in the delta. Use one section
+per issue for shared changes. Archive with OpenSpec to refresh links.
+
+At triage retain the objective, place an empty marker pair on separate lines
+before contributor notes, then review the preview. Only the exact original
+#20–45 bodies in the migration digest list can be initialized without markers.
+Remove the digest list and bootstrap exception once migration is verified.
+
+```markdown
+<!-- openspec:begin -->
+<!-- openspec:end -->
+```
+
+The master push workflow updates changed sections only. Dispatch the same
+workflow on master to reconcile drift. For a digest conflict first preserve
+the edited text in contributor notes and review any requirements in a PR.
+Restore the intact generated block from issue history before reconciliation.
+The publisher never closes an issue. GitHub does not offer a transactional
+read-and-edit through this CLI, so avoid simultaneous body edits during a run.
