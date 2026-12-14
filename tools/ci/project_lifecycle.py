@@ -9,28 +9,37 @@ from typing import TypedDict
 
 REPO = "ohbus/squarewise"
 PROJECT = "PVT_kwHOAMrO1s4BoZDK"
-QUERY = """
-query($endCursor: String) {
-  repository(owner: "ohbus", name: "squarewise") {
-    issues(first: 100, after: $endCursor) {
-      pageInfo { hasNextPage endCursor }
-      nodes {
-        number state closedAt
-        projectItems(first: 100, includeArchived: true) {
-          nodes {
-            id isArchived project { id }
-            status: fieldValueByName(name: "Status") {
-              ... on ProjectV2ItemFieldSingleSelectValue { name }
-            }
-          }
-        }
+SNAPSHOT = """
+fragment Snapshot on Issue {
+  number state closedAt
+  projectItems(first: 100, includeArchived: true) {
+    nodes {
+      id isArchived project { id }
+      status: fieldValueByName(name: "Status") {
+        ... on ProjectV2ItemFieldSingleSelectValue { name }
       }
     }
   }
 }
 """
+QUERY = """
+query($endCursor: String) {
+  repository(owner: "ohbus", name: "squarewise") {
+    issues(first: 100, after: $endCursor) {
+      pageInfo { hasNextPage endCursor }
+      nodes { ...Snapshot }
+    }
+  }
+}
+""" + SNAPSHOT
+CURRENT = """
+query($number: Int!) {
+  repository(owner: "ohbus", name: "squarewise") {
+    issue(number: $number) { ...Snapshot }
+  }
+}
+""" + SNAPSHOT
 FILTER = """
-.data.repository.issues.nodes[] |
 {number, state, closedAt, card: ([.projectItems.nodes[] |
 select(.project.id == "PROJECT_ID") | {id, isArchived, status: .status.name}][0])}
 """.replace("PROJECT_ID", PROJECT)
@@ -74,7 +83,7 @@ def command(issue: Issue, now: datetime) -> list[str]:
 def changes(now: datetime) -> dict[int, list[str]]:
     """Read all issue pages before changing any cards. Pull requests are excluded."""
     output = subprocess.check_output(["gh", "api", "graphql", "--paginate", "-f",
-                                      f"query={QUERY}", "--jq", FILTER])
+                                      f"query={QUERY}", "--jq", ".data.repository.issues.nodes[] | " + FILTER])
     pending: dict[int, list[str]] = {}
     for line in output.splitlines():
         issue: Issue = json.loads(line)
@@ -91,12 +100,15 @@ def main() -> None:
     if apply and os.getenv("GITHUB_WORKFLOW_REF") != f"{REPO}/.github/workflows/project-lifecycle.yml@refs/heads/master":
         raise SystemExit("writes require the trusted master workflow")
     now = datetime.now(UTC)
-    pending = changes(now)
-    if apply and pending:
-        confirmed = changes(now)
-        if pending != confirmed:
-            raise SystemExit("Project changed during reconciliation. Retry with fresh state.")
-    for number, args in pending.items():
+    for number, args in changes(now).items():
+        if apply:
+            current: Issue = json.loads(subprocess.check_output([
+                "gh", "api", "graphql", "-f", f"query={CURRENT}", "-F", f"number={number}",
+                "--jq", ".data.repository.issue | " + FILTER,
+            ]))
+            if current["number"] != number or command(current, now) != args:
+                print(f"Skipping #{number} because its state changed")
+                continue
         print(f"#{number}: gh project {' '.join(args)}")
         if apply:
             subprocess.run(["gh", "project", *args], check=True)

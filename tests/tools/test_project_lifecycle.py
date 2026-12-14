@@ -39,16 +39,20 @@ class ProjectLifecycleTests(unittest.TestCase):
         self.assertFalse(command(issue, now))
 
     def test_write_guard(self) -> None:
-        """Refuse an untrusted run and a stale plan before any write."""
+        """Refuse untrusted writes and recheck each card, even after an earlier write."""
+        first = b'{"number":92,"state":"OPEN","closedAt":null,"card":null}'
+        second = (b'{"number":86,"state":"CLOSED","closedAt":"2020-01-01T00:00:00Z",'
+                  b'"card":{"id":"item","isArchived":false,"status":"Done"}}')
         with (patch("sys.argv", ["lifecycle", "--apply"]), patch.dict(os.environ, {}, clear=True),
-              patch("tools.ci.project_lifecycle.changes", side_effect=[{86: ["item-archive"]}, {}]),
-              patch("subprocess.run") as run):
+              patch("subprocess.check_output", side_effect=[
+                  first + b"\n" + second, first, second.replace(b"Done", b"In Review"),
+              ]), patch("subprocess.run") as run, patch("builtins.print")):
             with self.assertRaisesRegex(SystemExit, "trusted"):
                 main()
             os.environ["GITHUB_WORKFLOW_REF"] = "ohbus/squarewise/.github/workflows/project-lifecycle.yml@refs/heads/master"
-            with self.assertRaisesRegex(SystemExit, "changed"):
-                main()
-            run.assert_not_called()
+            main()
+            run.assert_called_once()
+            self.assertEqual(run.call_args.args[0][2], "item-add")
 
     def test_apply_confirmed_intake(self) -> None:
         """A missing open issue is added once. A second sweep has no work."""

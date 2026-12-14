@@ -20,6 +20,6 @@
 ### Validation commands
 
 - `uv run --frozen --no-build python -m unittest tests.tools.test_project_lifecycle`
-- `uv run --frozen --no-build python tools/ci/project_lifecycle.py`
+- `uv run --no-project python tools/ci/project_lifecycle.py`
 - `make workflow-validate python-typecheck`
 - `openspec validate --all --strict`

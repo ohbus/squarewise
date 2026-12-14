@@ -87,7 +87,7 @@ full days from the last closure. It never writes issue bodies or closes work.
 
 Configure the Actions secret `PROJECT_TOKEN` with dedicated Project write
 and public issue read access. Never copy a personal CLI session to Actions.
-Preview with `uv run --frozen --no-build python tools/ci/project_lifecycle.py`.
+Preview with `uv run --no-project python tools/ci/project_lifecycle.py`.
 Dispatch with `gh workflow run project-lifecycle.yml --ref master`, inspect
 the run and repeat the preview to verify no further changes are planned.
 Disable the workflow to stop reconciliation. To undo an archive use
