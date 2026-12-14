@@ -42,7 +42,7 @@ query classification, and evidence gates are complete.
 | --- | --- | --- | --- |
 | DOC-27 | coordinator | done | GitHub community standards, security reporting, issue/PR templates, accessibility statement, and the original license baseline superseded by DOC-29 |
 | DOC-28 | coordinator | in_progress | GitHub-native issues, project workflow, labels, milestones, and repository governance |
-| DOC-29 | coordinator | done | Migrate first-party repository content to AGPL-3.0-only with documented exceptions and CI validation |
+| DOC-29 | coordinator | in_progress | Migrate first-party repository content to AGPL-3.0-only with documented exceptions and CI validation |
 
 ## Exhaustive public-interface coverage
 
@@ -52,7 +52,7 @@ query classification, and evidence gates are complete.
 | QA-08 | coordinator | in_progress | Production-scale, deployment-resilience, security, and unresolved WebSocket protocol evidence |
 | QA-09 | coordinator | done | Optimized and parallelized E2E pipeline with artifact reuse |
 | QA-10 | coordinator | done | Repository-wide unit, integration, and E2E test gap audit and closure criteria |
-| QA-11 | coordinator | done | Publish JVM coverage information without merge enforcement |
+| QA-11 | coordinator | in_progress | Publish JVM coverage information without merge enforcement |
 | OPS-25 | coordinator | done | Migrate Python tooling to pyproject.toml + uv sync + uv run |
 | OPS-26 | coordinator | done | Decouple dev data seeder and prepare local stack for non-docker runtimes |
 | OPS-27 | coordinator | done | Register devcontainer version baseline and security hygiene rules |

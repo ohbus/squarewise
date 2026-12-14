@@ -8263,7 +8263,7 @@
       "parent_id": "MILESTONE-DOCUMENTATION",
       "title": "Migrate first-party repository content to AGPL-3.0-only",
       "phase": "documentation",
-      "status": "done",
+      "status": "in_progress",
       "owner_role": "coordinator",
       "owner_agent": "/root",
       "depends_on": [
@@ -9755,7 +9755,7 @@
       "parent_id": "MILESTONE-PRODUCTION-HARDENING",
       "title": "Publish JVM coverage information without merge enforcement",
       "phase": "quality",
-      "status": "done",
+      "status": "in_progress",
       "owner_role": "coordinator",
       "owner_agent": "/root",
       "depends_on": ["QA-10", "OPS-15", "OPS-32"],

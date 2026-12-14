@@ -1727,3 +1727,7 @@ openspec doctor --json, make contracts workflow-validate python-typecheck
 license-validate, the three tests.tools.test_required_ci_gate tests via
 uv run --frozen --no-build python -m unittest and git diff --check passed.
 The timeout output is a negative test. Hosted migration acceptance remains open.
+
+Review correction for 718cb761. gh pr view 58 and gh api repos/ohbus/squarewise
+confirm GitHub license detection but no recorded ownership attestation. #79
+does not exercise fork permissions. DOC-29 and QA-11 remain in progress.

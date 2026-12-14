@@ -120,8 +120,8 @@ The 15 unfinished entries at 6b441a81 reconcile as follows.
 | OPS-32 | #27 under #22. Existing selective runs alone do not satisfy every gate. |
 | ERRC-26, ERRC-28 through ERRC-31 | #28–32 in order under #21 |
 | DOC-28 | #33 and #34. Keep fallback until hosted acceptance. |
-| DOC-29 | AGPL licensing and CI merged in #58 (dcab86e1). |
-| QA-11 | Coverage merged in #57 (2d39f21d), publication verified on #79. |
+| DOC-29 | AGPL detected after #58. Keep open for ownership confirmation and About review. |
+| QA-11 | Coverage merged in #57 (2d39f21d), internal publication verified on #79. Keep open for fork artifact and upload-skip evidence. |
 | OPS-33 | CodeQL landed in #55 with follow-up #59. Retain the approved fork evidence requirement under #33. |
 | OPS-35 | #79 verified and archived. Draft #78 is a separate Kotlin upgrade. |
 
