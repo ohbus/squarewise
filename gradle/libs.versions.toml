@@ -1,9 +1,9 @@
 [versions]
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 springBoot = "4.2.0"
 springDependencyManagement = "1.1.7"
 postgresql = "42.7.15"
-flyway = "13.13.0"
+flyway = "13.14.0"
 h2 = "2.5.252"
 uuidCreator = "6.1.1"
 junitPlatform = "6.1.3"
