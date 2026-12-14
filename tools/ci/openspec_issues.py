@@ -31,17 +31,6 @@ def synchronize(body: str, content: str) -> str:
     return f"{before}{BEGIN}\n<!-- sha256:{digest(content)} -->\n{content}\n{END}{after}"
 
 
-def migrate(number: int, body: str) -> str:
-    """Seed markers only for unchanged, reviewed pre-migration projections."""
-    if BEGIN in body or END in body:
-        return body
-    snapshots: dict[str, str] = json.loads(Path(__file__).with_name("legacy-issue-digests.json").read_text())
-    if snapshots.get(str(number)) != digest(body):
-        raise ValueError("unmarked body differs from migration snapshot")
-    objective = section(body, "## Objective", "## ")
-    return f"# Objective\n\n{objective}\n\n{BEGIN}\n{END}\n\n## Contributor notes\n"
-
-
 def section(source: str, heading: str, stop: str) -> str:
     """Extract a required nonempty section up to the next peer heading."""
     match = re.search(rf"^{heading}$", source, re.M)
@@ -147,7 +136,7 @@ def main() -> None:
         endpoint = f"repos/{REPO}/issues/{number}"
         try:
             body = read_issue(endpoint)
-            updated = synchronize(migrate(number, body), content)
+            updated = synchronize(body, content)
             if updated == body:
                 continue
             if not write:
