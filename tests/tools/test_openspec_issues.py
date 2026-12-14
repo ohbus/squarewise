@@ -1,12 +1,13 @@
 """Regression tests for the issue publisher's content and trust boundaries."""
 
+import json
 import os
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from tools.ci.openspec_issues import BEGIN, END, REPO, projections, synchronize, trusted
+from tools.ci.openspec_issues import BEGIN, END, REPO, main, projections, synchronize, trusted
 
 
 class IssueTests(unittest.TestCase):
@@ -63,3 +64,28 @@ class IssueTests(unittest.TestCase):
                                ("GITHUB_REF", "refs/heads/topic")]:
                 with patch.dict(os.environ, {key: value}):
                     self.assertFalse(trusted())
+
+    def test_publish_only_body_and_detect_drift(self) -> None:
+        """A trusted run patches only the body and refuses a concurrent edit."""
+        body = f"Objective\n{BEGIN}\n{END}\nNotes"
+        with (
+            patch("sys.argv", ["publisher", "publish"]),
+            patch("tools.ci.openspec_issues.trusted", return_value=True),
+            patch("tools.ci.openspec_issues.projections", return_value={1: "criteria"}),
+            patch("subprocess.check_output", return_value="1\n") as accepted,
+            patch("tools.ci.openspec_issues.read_issue", return_value=body) as read,
+            patch("subprocess.run") as send,
+            patch("builtins.print"),
+        ):
+            main()
+            updated = synchronize(body, "criteria")
+            self.assertEqual(json.loads(send.call_args.kwargs["input"]), {"body": updated})
+            read.return_value = updated
+            main()
+            read.side_effect = [body, body + " edit"]
+            with self.assertRaises(SystemExit):
+                main()
+            accepted.return_value = "1\n2\n"
+            with self.assertRaisesRegex(SystemExit, "Unmapped"):
+                main()
+            send.assert_called_once()

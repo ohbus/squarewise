@@ -124,7 +124,16 @@ def main() -> None:
     if write and not trusted():
         raise SystemExit("writes require the trusted master workflow")
     failed = False
-    for number, content in projections().items():
+    rendered = projections()
+    if operation != "validate":
+        accepted = subprocess.check_output([
+            "gh", "api", "--paginate", f"repos/{REPO}/issues?labels=openspec&state=open&per_page=100",
+            "--jq", ".[] | select(.pull_request == null) | .number",
+        ], text=True)
+        missing = set(map(int, accepted.split())) - rendered.keys()
+        if missing:
+            raise SystemExit(f"Unmapped accepted issues: {sorted(missing)}")
+    for number, content in rendered.items():
         if operation == "validate":
             continue
         endpoint = f"repos/{REPO}/issues/{number}"
