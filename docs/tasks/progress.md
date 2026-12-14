@@ -1717,3 +1717,19 @@ until API and E2E journey tests exercise it through public interfaces.
 | 2026-12-01 | Issue #68 / PR #69 | Restored Spring Boot 4.2 RabbitMQ AMQP 0.9 support by replacing the generic AMQP starter with the explicit RabbitMQ starter across Accounts, BFF, Expense Core, and Notifications; regenerated locks; recorded the release-note/deprecation audit in OpenSpec; and addressed the follow-up workflow review findings. | `./gradlew testClasses --warning-mode=all` and `./gradlew test check jacocoTestReport bootJar --no-daemon --console=plain` passed; `openspec validate spring-boot-42-rabbitmq-migration --strict`, `make contracts`, `make python-typecheck`, `make workflow-validate`, `make compose-config`, `make sbom-validate`, `make security-hygiene`, and `git diff --check` passed; `make acceptance-live` passed all ten QA-04/QA-05 journeys (QA-CONTRACTS, QA-HEALTH, group-expense-settlement, offline replay, GraphQL/WebSocket resync, QA05-ROLLBACK, QA05-CONCURRENCY, QA05-AUTHORIZATION, QA05-BFF-FANOUT, and QA05-RECOVERY) after equivalent local Keycloak persona provisioning. `tests/e2e/acquire_local_tokens.sh` could not run on macOS built-in Bash 3.2 because it uses `readarray`; the equivalent provisioning was used and the failed helper was not claimed as passed. Local Sonar was unavailable because repository authentication was not configured; hosted checks remain CI-owned. | `40d34f76`, `dd6c712f`, `ff8afd4b`, `ae36333c`, `2a3ea85d`, `56ed84fc`, `4c627a47`, `b4319cd0` |
 
 
+
+## 2026-12-14 — DOC-28 governance and Project verification
+
+Commit a9e83694 updates contribution rules and the #86 rehearsal. On this
+branch openspec validate --all --strict passed four items, doctor reported
+healthy, make contracts workflow-validate python-typecheck passed (76 files),
+the three Required CI tests and git diff --check passed. PR #19 review threads
+were already resolved (paginated GraphQL reviewThreads query).
+
+Project 4 now lists all original 26 issues, with eight historical PR cards
+archived. GraphQL confirmed four views in order and Delivery grouped vertically
+by Status. REST ruleset 23682718 enforces resolved conversations and Actions
+Required CI alongside CodeQL, one approval and PR-only owner bypass. Native
+auto-add did not attach #86 during observation. gh project item-add attached
+it manually and gh issue view 86 --json projectItems confirmed automatic
+Backlog status. Hosted publication, reopen and timed archival remain pending.
