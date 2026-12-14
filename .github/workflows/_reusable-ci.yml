@@ -146,7 +146,7 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/openspec" --ignore-scripts --no-audit --no-fund @fission-ai/openspec@1.15.0
           "$RUNNER_TEMP/openspec/node_modules/.bin/openspec" validate --all --strict
-          uv run --frozen --no-build python -m unittest tests.tools.test_openspec_issues
+          uv run --frozen --no-build python -m unittest tests.tools.test_openspec_issues tests.tools.test_project_lifecycle
           uv run --frozen --no-build python tools/ci/openspec_issues.py validate
       - name: Preview issue changes
         if: github.event_name == 'pull_request'

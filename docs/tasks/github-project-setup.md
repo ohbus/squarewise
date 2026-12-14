@@ -76,3 +76,19 @@ Record the Project URL in `registry.yaml.execution_tracking.project_url` and set
 - the stable required check has completed and the ruleset requires it; and
 - a test issue demonstrates add, close-to-Done, reopen-to-Ready, and archival
   behavior.
+
+## GitHub CLI reconciliation
+
+The master-only Project lifecycle workflow reconciles opened and reopened
+issues and sweeps hourly at minute 17 UTC. Native status rules initialize
+Backlog, move closed issues to Done and restore Ready after readiness review.
+The sweep restores archived open issues and archives Done cards after 14
+full days from the last closure. It never writes issue bodies or closes work.
+
+Configure the Actions secret `PROJECT_TOKEN` with dedicated Project write
+and public issue read access. Never copy a personal CLI session to Actions.
+Preview with `uv run --frozen --no-build python tools/ci/project_lifecycle.py`.
+Dispatch with `gh workflow run project-lifecycle.yml --ref master`, inspect
+the run and repeat the preview to verify no further changes are planned.
+Disable the workflow to stop reconciliation. To undo an archive use
+`gh project item-archive 4 --owner ohbus --id ITEM_ID --undo`.
