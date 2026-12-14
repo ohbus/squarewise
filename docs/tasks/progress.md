@@ -1747,3 +1747,17 @@ Required CI alongside CodeQL, one approval and PR-only owner bypass. Native
 auto-add did not attach #86 during observation. gh project item-add attached
 it manually and gh issue view 86 --json projectItems confirmed automatic
 Backlog status. Hosted publication, reopen and timed archival remain pending.
+
+## 2026-12-14 — DOC-28 publisher integration
+
+PR #85 at 67fde26b passed all three hosted E2E streams, the aggregate gate and
+Required CI in run 49266401487. SonarCloud separately flagged on-demand npm
+lifecycle scripts. Commit 83db78fa disables them and rejects missing accepted
+issue mappings. Local npm installation encountered a certificate-chain error.
+The installed CLI validated all 18 items at 739e665f, doctor reported healthy,
+make contracts workflow-validate python-typecheck e2e passed (78 typed files),
+and uv run --frozen --no-build python -m unittest tests.tools.test_required_ci_gate
+tests.tools.test_openspec_issues passed seven tests. git diff --check origin/master
+passed. Read-only preview rendered 27 issues, including #86. All 26 exported
+bodies passed migration and repeat rendering without duplicate acceptance
+headings. Await hosted rerun, independent approval and post-merge evidence.
