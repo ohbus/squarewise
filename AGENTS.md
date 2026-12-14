@@ -16,7 +16,7 @@ this order:
    relevant task detail under [`docs/tasks/details/`](docs/tasks/details/), and
    the linked OpenSpec change before implementation. For the current migration,
    legacy `OPS-20` maps to issue `#23` and
-   [`openspec/changes/align-open-issues-to-openspec/`](openspec/changes/align-open-issues-to-openspec/).
+   [`openspec/changes/establish-production-release-gates/`](openspec/changes/establish-production-release-gates/).
    If a registered task has no linked OpenSpec change, use its task detail as
    the required specification and record the missing-link limitation; do not
    invent a change or block the session on discovering a nonexistent one.
