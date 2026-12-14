@@ -91,4 +91,4 @@ Preview with `uv run --no-project python tools/ci/project_lifecycle.py`.
 Dispatch with `gh workflow run project-lifecycle.yml --ref master`, inspect
 the run and repeat the preview to verify no further changes are planned.
 Disable the workflow to stop reconciliation. To undo an archive use
-`gh project item-archive 4 --owner ohbus --id ITEM_ID --undo`.
+`gh project item-archive 4 --owner @me --id ITEM_ID --undo`.

@@ -65,6 +65,6 @@ class ProjectLifecycleTests(unittest.TestCase):
             main()
             main()
             run.assert_called_once_with(
-                ["gh", "project", "item-add", "4", "--owner", "ohbus", "--url",
+                ["gh", "project", "item-add", "4", "--owner", "@me", "--url",
                  "https://github.com/ohbus/squarewise/issues/92"], check=True,
             )
