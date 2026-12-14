@@ -6,13 +6,22 @@ delivery state from durable engineering evidence.
 
 ## Authority by concern
 
-| Concern | Authority after cutover |
+| Concern | Authority |
 | --- | --- |
-| Status, assignee, priority, iteration, milestone, blocker, target date | GitHub issue and project |
-| Objective, owned paths, acceptance criteria, validation commands | Task detail under `details/` |
-| Migrated historical identifier and specification link | `registry.yaml` |
+| Status, assignee, priority, iteration, milestone, blocker, target date | GitHub issue and project after cutover; registry and board before cutover |
+| Durable objective, requirements, scenarios, design, acceptance criteria, validation commands | Linked OpenSpec change after acceptance parity; until then, the task detail remains authoritative for unrepresented requirements |
+| Implementation notes and migrated identifier/specification mapping | Task detail under `details/` and `registry.yaml`, kept synchronized with the linked OpenSpec |
 | Commands run, results, limitations, commit hashes | `progress.md` |
 | External API behavior | `contracts/` |
+
+When acceptance parity has been verified, the linked OpenSpec proposal, design,
+capability specification, and task list take precedence for durable content. Until
+then, the task detail remains authoritative for any issue-specific requirement
+absent from those artifacts, so migration cannot silently remove acceptance
+criteria. A GitHub issue body is an execution projection of the durable artifacts
+and is refreshed after their requirements or acceptance change. After cutover,
+GitHub and the Project own mutable execution state. Before cutover, the registry
+and board own that state.
 
 The top-level `execution_tracking` object in `registry.yaml` records the cutover
 state and deprecated-alias mapping for migrated issues. While `cutover_status`
@@ -44,5 +53,6 @@ partial increments use `Refs`.
 The 251 tasks completed before DOC-28 remain repository history and are not
 recreated as closed GitHub issues. Their local IDs and the IDs of work migrated
 during DOC-28 are deprecated aliases retained only for traceability. New work
-uses its GitHub issue number and issue body and does not allocate a local task
-ID. No two-way status synchronization service is used.
+uses its GitHub issue number and linked OpenSpec change. The issue body is the
+executable projection and does not allocate a local task ID. No two-way status
+synchronization service is used.
