@@ -7,6 +7,7 @@ import os
 import re
 import subprocess
 from pathlib import Path
+from typing import TypedDict
 
 BEGIN = "<!-- openspec:begin -->"
 END = "<!-- openspec:end -->"
@@ -24,10 +25,13 @@ def synchronize(body: str, content: str) -> str:
         raise ValueError("missing, duplicate or nested markers")
     before, region = body.split(BEGIN)
     old, after = region.split(END)
+    old = old.replace("\r\n", "\n")
     if old.strip():
         match = re.fullmatch(r"\n<!-- sha256:([a-f0-9]{64}) -->\n(.*)\n", old, re.S)
         if not match or digest(match[2]) != match[1]:
             raise ValueError("generated section edited manually")
+        if match[2] == content:
+            return body
     return f"{before}{BEGIN}\n<!-- sha256:{digest(content)} -->\n{content}\n{END}{after}"
 
 
@@ -42,20 +46,35 @@ def section(source: str, heading: str, stop: str) -> str:
     return value
 
 
+def requirements_for(change: Path, number: int) -> str:
+    """Collect every requirement for this issue across all delta specifications."""
+    requirements: list[tuple[str, str]] = []
+    for path in sorted(change.glob("specs/**/spec.md")):
+        for block in re.split(r"^### Requirement: ", path.read_text(), flags=re.M)[1:]:
+            title, _, text = block.partition("\n")
+            if not title.startswith(f"#{number} "):
+                continue
+            text = re.split(r"^## ", text, maxsplit=1, flags=re.M)[0].strip()
+            if not re.search(r"\b(SHALL|MUST)\b", text) or "#### Scenario:" not in text:
+                raise ValueError(f"missing requirement or scenario for {title}")
+            requirements.append((title, text))
+    if not requirements:
+        raise ValueError(f"missing requirement for #{number}")
+    if len(requirements) == 1:
+        return requirements[0][1]
+    return "\n\n".join(f"### {title}\n\n{text}" for title, text in requirements)
+
+
 def render(change: Path, tasks: str, number: int) -> str:
     """Project one issue, including its own scenarios in shared changes."""
     design = (change / "design.md").read_text()
     boundaries = section(design, f"## #{number}", "## ")
     risk = section(design, "## Risk, compatibility and rollback", "## ")
-    specs = "\n".join(p.read_text() for p in sorted(change.glob("specs/**/spec.md")))
-    requirement = section(specs, f"### Requirement: #{number} .+", "### Requirement: ")
-    if "SHALL" not in requirement or "#### Scenario:" not in requirement:
-        raise ValueError("missing requirement or scenario")
     acceptance = section(tasks, "### Acceptance criteria", "### ")
     if not re.search(r"^- \[[ xX]\] \S", acceptance, re.M):
         raise ValueError("missing acceptance checklist")
     sections = {
-        "Requirements and scenarios": requirement,
+        "Requirements and scenarios": requirements_for(change, number),
         "Design and implementation boundaries": boundaries,
         "Dependencies": section(tasks, "### Dependencies", "### "),
         "Owned paths": section(tasks, "### Owned paths", "### "),
@@ -68,10 +87,15 @@ def render(change: Path, tasks: str, number: int) -> str:
     return "\n\n".join([f"## Acceptance criteria\n\n{acceptance}", *details])
 
 
+def review_text(body: str) -> str:
+    """Ignore template comments and fenced examples in both PR checks."""
+    return re.sub(r"<!--.*?(?:-->|\Z)|^ {0,3}(`{3,}|~{3,}).*?(?:^ {0,3}\1[ \t]*\r?$|\Z)", "", body, flags=re.M | re.S)
+
+
 def projections(root: Path = Path("openspec/changes"), *, pr_body: str | None = None) -> dict[int, str]:
     """Discover active and archived issue mappings, rejecting ambiguous ownership."""
     result: dict[int, str] = {}
-    visible = re.sub(r"<!--.*?-->", "", pr_body or "", flags=re.S)
+    visible = review_text(pr_body or "")
     references = set(re.findall(r"(?i)\b(?:refs|closes)\s+#([1-9]\d*)\b", visible))
     linked = False
     for path in sorted(root.glob("**/tasks.md")):
@@ -79,9 +103,9 @@ def projections(root: Path = Path("openspec/changes"), *, pr_body: str | None = 
         matches = list(re.finditer(r"^## #([1-9]\d*) .+$", tasks, re.M))
         if not matches and "archive" not in path.parts:
             raise ValueError(f"{path} lacks issue mapping")
+        change = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.parent.name)
         for index, match in enumerate(matches):
             number = int(match[1])
-            change = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", path.parent.name)
             if match[1] in references and re.search(rf"(?<![\w-]){re.escape(change)}(?![\w-])", visible):
                 linked = True
             if number in result:
@@ -112,6 +136,35 @@ def read_issue(endpoint: str) -> str:
     ).decode().removesuffix("\n")
 
 
+class Issue(TypedDict):
+    """Fields selected by the GitHub CLI for an accepted issue."""
+
+    number: int
+    body: str | None
+    state: str
+
+
+def accepted_issues() -> dict[int, Issue]:
+    """Read active and archived projections in one paginated request."""
+    output = subprocess.check_output([
+        "gh", "api", "--paginate", f"repos/{REPO}/issues?labels=openspec&state=all&per_page=100",
+        "--jq", ".[] | select(.pull_request == null) | {number,body,state}",
+    ])
+    result: dict[int, Issue] = {}
+    for line in output.splitlines():
+        issue: Issue = json.loads(line)
+        result[issue["number"]] = issue
+    return result
+
+
+def verify_review(body: str, head: str) -> None:
+    """Require a visible clean-review declaration for the exact PR head."""
+    visible = review_text(body)
+    expected = f"Ponytail review - Ship - 0 comments - {head}"
+    if not re.fullmatch(r"[a-f0-9]{40}", head) or expected not in visible.splitlines():
+        raise ValueError("Complete the mandatory Ponytail review and record the current head SHA")
+
+
 def main() -> None:
     """Validate locally, preview Markdown, or reconcile marked GitHub bodies."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -121,21 +174,20 @@ def main() -> None:
     if write and not trusted():
         raise SystemExit("writes require the trusted master workflow")
     failed = False
-    rendered = projections(pr_body=os.getenv("OPENSPEC_PR_BODY") if operation == "preview" else None)
-    if operation != "validate":
-        accepted = subprocess.check_output([
-            "gh", "api", "--paginate", f"repos/{REPO}/issues?labels=openspec&state=open&per_page=100",
-            "--jq", ".[] | select(.pull_request == null) | .number",
-        ], text=True)
-        missing = set(map(int, accepted.split())) - rendered.keys()
-        if missing:
-            raise SystemExit(f"Unmapped accepted issues: {sorted(missing)}")
+    pr_body = os.getenv("OPENSPEC_PR_BODY") if operation == "preview" else None
+    if pr_body is not None:
+        verify_review(pr_body, os.environ["OPENSPEC_PR_HEAD"])
+    rendered = projections(pr_body=pr_body)
+    if operation == "validate":
+        return
+    accepted = accepted_issues()
+    missing = {n for n, issue in accepted.items() if issue["state"] == "open"} - rendered.keys()
+    if missing:
+        raise SystemExit(f"Unmapped accepted issues: {sorted(missing)}")
     for number, content in rendered.items():
-        if operation == "validate":
-            continue
         endpoint = f"repos/{REPO}/issues/{number}"
         try:
-            body = read_issue(endpoint)
+            body = (accepted[number]["body"] or "") if number in accepted else read_issue(endpoint)
             updated = synchronize(body, content)
             if updated == body:
                 continue

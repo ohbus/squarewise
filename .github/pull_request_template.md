@@ -1,3 +1,6 @@
+<!-- Before opening, run $ponytail:ponytail-review and fix with $ponytail:ponytail until no findings remain. Replace the placeholder after every review. -->
+Ponytail review - Ship - 0 comments - <full head SHA>
+
 ## Objective
 
 <!-- What problem does this change solve? Link the registered task or issue. -->

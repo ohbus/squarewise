@@ -35,6 +35,7 @@
 - [ ] Validate and preview generated sections read-only on PRs. Publish after trusted merges, preserving notes and detecting edits by digest.
 - [ ] Verify one approval, resolved conversations, PR-only bypass, Required CI, CodeQL and approved fork evidence.
 - [ ] Exercise triage through archive on a test issue before freezing the legacy records.
+- [ ] Require a Ponytail Ship verdict with zero comments for every PR head, including follow-up changes.
 
 ### Validation commands
 

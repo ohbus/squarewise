@@ -18,3 +18,8 @@ Reviewers SHALL require verified evidence before closing #33.
   - Validate and preview generated sections read-only on PRs. Publish after trusted merges, preserving notes and detecting edits by digest.
   - Verify one approval, resolved conversations, PR-only bypass, Required CI, CodeQL and approved fork evidence.
   - Exercise triage through archive on a test issue before freezing the legacy records.
+
+#### Scenario: Another commit follows a clean review
+
+- **WHEN** a pull request is opened or updated
+- **THEN** Required CI SHALL reject missing or stale evidence of a Ponytail review with a Ship verdict and zero comments for the current head
