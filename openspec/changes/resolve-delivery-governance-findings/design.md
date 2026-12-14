@@ -2,16 +2,7 @@
 
 ## #34
 
-### Owned paths
-
-- `AGENTS.md`
-- `CONTRIBUTING.md`
-- `docs/tasks/README.md`
-- `docs/tasks/details/DOC-28.md`
-- `docs/tasks/github-project-setup.md`
-- `docs/tasks/registry.yaml`
-- `docs/tasks/progress.md`
-- `openspec/changes/align-open-issues-to-openspec/`
+Use the cutover flag to select the coordinator handoff. Keep issue identity distinct from mutable state and preserve the fallback until acceptance. Verify each PR #19 review disposition against its correction.
 
 ## Risk, compatibility and rollback
 

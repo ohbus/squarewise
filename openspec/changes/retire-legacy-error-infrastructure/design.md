@@ -2,7 +2,7 @@
 
 ## #31
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Remove legacy exceptions only after every caller uses the six-digit catalog and governed exception hierarchy. Preserve v1 code derivation and verify no orphan classes or deprecated callers remain.
 
 ## Risk, compatibility and rollback
 

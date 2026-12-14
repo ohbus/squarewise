@@ -2,7 +2,7 @@
 
 ## #32
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Obtain product approval of the API-major charter before design. Keep the prototype isolated from v1 routing and record parallel support, deprecation and rollback in the ADR.
 
 ## Risk, compatibility and rollback
 

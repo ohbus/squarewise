@@ -6,7 +6,12 @@ No native blockers.
 
 ### Owned paths
 
-- .github/
+- docs/tasks/README.md
+- docs/tasks/details/DOC-28.md
+- docs/tasks/github-project-setup.md
+- docs/tasks/registry.yaml
+- docs/tasks/progress.md
+- openspec/changes/resolve-delivery-governance-findings/
 - AGENTS.md
 - docs/working-agreement.md
 - CONTRIBUTING.md
