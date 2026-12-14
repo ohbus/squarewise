@@ -22,6 +22,7 @@
 - PR #100 merged at `160485a2d1380d2cd260d2243eb5d6d98e1ed60a` with Ponytail review Ship and zero comments.
 - Hosted issue-open run `49421410214` added exactly one Project 4 card through the native GraphQL mutation using `PROJECT_TOKEN`.
 - Hosted repeat dispatch `49421507093` succeeded with no project mutation output, proving the no-op repeat and duplicate prevention.
+- The documentation-only follow-up checks passed after the repository concurrency retry (`49422161183`).
 - Temporary verification issues were closed and their cards archived after evidence collection.
 - Boundary and unit tests cover reopen preservation and the 14-day archival rule. A live 14-day wait was not performed.
 
