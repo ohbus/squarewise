@@ -2,7 +2,7 @@
 
 ## #25
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Record the approved environment, dataset, thresholds and tested SHA. Capture WebSocket frames and recovery outcomes with credentials redacted. Link each limitation to an explicit acceptance decision.
 
 ## Risk, compatibility and rollback
 

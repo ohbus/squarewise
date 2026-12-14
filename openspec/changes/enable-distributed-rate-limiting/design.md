@@ -2,7 +2,7 @@
 
 ## #26
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Use one atomic Redis policy boundary across deployables. Do not retain local counters as an outage fallback. Verify bounded keys and TTL, structured rate-limit responses and query counts with production request paths.
 
 ## Risk, compatibility and rollback
 

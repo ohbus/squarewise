@@ -2,11 +2,11 @@
 
 ## #20
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Record the reviewed go/no-go decision after #23–26. Distinguish local smoke checks from production-like acceptance and identify unresolved blockers.
 
 ## #23
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Require executable gate reports for each failure mode before promotion. Reject missing critical artifacts. Report any local-only validation separately from restore and deployment drills.
 
 ## Risk, compatibility and rollback
 

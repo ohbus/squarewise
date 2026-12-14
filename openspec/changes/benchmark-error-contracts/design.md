@@ -2,11 +2,11 @@
 
 ## #21
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Gate each stage on its predecessor from #28 through #32. Maintain symbolic API v1 codes throughout. The optional v2 proposal requires explicit product approval.
 
 ## #28
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Compare error-storm results with an immediately preceding valid-operation baseline. Capture JMH allocation, regional latency, GC and retained heap. Separate warm-up, sustained measurements and local smoke results.
 
 ## Risk, compatibility and rollback
 

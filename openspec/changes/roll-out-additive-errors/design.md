@@ -2,7 +2,7 @@
 
 ## #29
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Deploy tolerant readers first, then shared libraries, Accounts, Expense Core, Notifications and BFF in order. At each service advance through 5%, 25% and 100%. Halt and roll back automatically for a client 5xx increase above 0.05%, p99 degradation above 10 ms, or any serialization failure, malformed or unmapped code. Retain legacy fields and attach each stage’s metrics.
 
 ## Risk, compatibility and rollback
 

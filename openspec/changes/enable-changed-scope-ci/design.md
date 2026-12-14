@@ -8,7 +8,7 @@ The epic is complete when CI has one stable required result, hosted scenarios pr
 
 ## #27
 
-Limit work to the listed paths. Review contract changes first. Keep implementation and verification evidence separate.
+Compute reverse Gradle dependents and run every stream for global changes. Ensure the stable gate distinguishes selected failures from intentional skips. Compare selective PR runs with full master dispatches.
 
 ## Risk, compatibility and rollback
 
