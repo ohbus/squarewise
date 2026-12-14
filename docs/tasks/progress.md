@@ -1778,3 +1778,15 @@ The #86 note survived. Intentional conflict run 49274855916 failed safely
 without changing #86. Restoring the original body and dispatching 49274958905
 succeeded with zero updates. Retire the migration exception. Automatic intake
 and 14-day archival remain unverified, so keep the registry fallback active.
+
+## 2026-12-14 — DOC-28 / #33 cutover complete (Historical Ledger Freeze)
+
+PR #89 merged as `cc1aa557` and `openspec-publish.yml` refreshed projections on `master`.
+Verified Project #4 transitions on `#86` (`Item closed` -> `Done`, `Item reopened` -> `Ready`)
+and confirmed all 11 built-in Project #4 workflows (`Auto-add to project`, `Auto-archive items`,
+`Item closed`, `Item reopened`, etc.) are enabled via GraphQL. PR #90 merged as `4019c240`,
+archiving `verify-delivery-lifecycle` and closing `#86`; `openspec-publish.yml` refreshed `#86`
+with the archived reference while preserving `## Contributor notes`, and repeat dispatch
+`49296690296` succeeded as a no-op. Set `execution_tracking.cutover_status` to `complete`,
+archived `adopt-github-openspec-delivery` for `#33`, and froze legacy tracking documents as
+historical records. Future verification evidence lives in GitHub issues, PRs, CI, and OpenSpec archives.

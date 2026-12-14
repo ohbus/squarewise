@@ -131,3 +131,10 @@ authority until every criterion is represented, including #24 target proof and
 supersedes the original prohibition on synchronization for generated issue
 sections only. OpenSpec publishes to GitHub in one direction. Issue edits never
 update specifications. Assignment, relationships and scheduling remain GitHub-native.
+
+## Cutover completion
+
+- PR #89 (`cc1aa557`) landed per-head Ponytail review enforcement and multi-requirement / CRLF issue projection fixes.
+- Test issue `#86` (`verify-delivery-lifecycle`) verified Project #4 `Item closed` -> `Done` and `Item reopened` -> `Ready` transitions, archived via PR #90 (`4019c240`), refreshed its body with the archived link while preserving `## Contributor notes`, and passed repeat-sync idempotency (`openspec-publish.yml` run `49296690296`).
+- All 11 built-in Project #4 workflows (including `Auto-add to project` and `Auto-archive items` for 14-day archival) are confirmed enabled via GraphQL.
+- `execution_tracking.cutover_status` is set to `complete` and legacy tracking documents (`registry.yaml`, `board.md`, `details/`, `progress.md`) are frozen as historical records.
