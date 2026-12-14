@@ -326,9 +326,7 @@ a shared `## Risk, compatibility and rollback` section, and a standard
 per issue for shared changes. Archive with OpenSpec to refresh links.
 
 At triage retain the objective, place an empty marker pair on separate lines
-before contributor notes, then review the preview. Only the exact original
-#20–45 bodies in the migration digest list can be initialized without markers.
-Remove the digest list and bootstrap exception once migration is verified.
+before contributor notes, then review the preview. The publisher rejects unmarked bodies.
 
 ```markdown
 <!-- openspec:begin -->

@@ -1761,3 +1761,20 @@ tests.tools.test_openspec_issues passed seven tests. git diff --check origin/mas
 passed. Read-only preview rendered 27 issues, including #86. All 26 exported
 bodies passed migration and repeat rendering without duplicate acceptance
 headings. Await hosted rerun, independent approval and post-merge evidence.
+
+## 2026-12-14 — DOC-28 / #34 and #86 hosted publication
+
+PR #85 merged as 283f413f. CI run 49272464300 on 6e2d5746 passed Required CI,
+all three E2E streams, strict OpenSpec and read-only previews. SonarCloud and
+CodeQL passed. PR #19's six deferred governance threads already had replies
+linking #34 and were resolved. Checked all six corrections on master and ran
+openspec validate resolve-delivery-governance-findings --strict, make
+workflow-validate python-typecheck (78 files) and git diff --check successfully.
+
+Master run 49274580782 initialized all 27 projections. REST issue comparisons
+verified title, state, labels, milestone and assignees for all 26 migrated
+issues. GraphQL confirmed identical parent, sub-issue and blocker lists.
+The #86 note survived. Intentional conflict run 49274855916 failed safely
+without changing #86. Restoring the original body and dispatching 49274958905
+succeeded with zero updates. Retire the migration exception. Automatic intake
+and 14-day archival remain unverified, so keep the registry fallback active.
