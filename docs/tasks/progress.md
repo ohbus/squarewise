@@ -1718,6 +1718,20 @@ until API and E2E journey tests exercise it through public interfaces.
 
 
 
+## 2026-12-14 — DOC-28 reconciliation (#33, #34)
+
+718cb761 reconciles 15 records. Inspected gh pr view 79,
+gh pr checks 79, gh pr view 78 and GitHub REST/GraphQL snapshots (26 issues,
+22 cards, eight views, nine resolved #74 threads). Strict OpenSpec validation,
+openspec doctor --json, make contracts workflow-validate python-typecheck
+license-validate, the three tests.tools.test_required_ci_gate tests via
+uv run --frozen --no-build python -m unittest and git diff --check passed.
+The timeout output is a negative test. Hosted migration acceptance remains open.
+
+Review correction for 718cb761. gh pr view 58 and gh api repos/ohbus/squarewise
+confirm GitHub license detection but no recorded ownership attestation. #79
+does not exercise fork permissions. DOC-29 and QA-11 remain in progress.
+
 ## 2026-12-14 — DOC-28 governance and Project verification
 
 Commit a9e83694 updates contribution rules and the #86 rehearsal. On this

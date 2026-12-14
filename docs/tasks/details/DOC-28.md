@@ -107,3 +107,27 @@ DOC-28 coordinates the stable required-check addition with active tasks OPS-32
 and AUTH-09, which already own the reusable workflow. The change is limited to
 one aggregate job and its typed validator; their changed-scope and E2E selection
 behavior remains owned by those tasks.
+
+## Reconciliation before cutover
+
+The coordinator exported issue bodies, metadata, native relationships, Project
+items, fields, views and master rules outside the repository before mutation.
+The 15 unfinished entries at 6b441a81 reconcile as follows.
+
+| Legacy entries | Disposition |
+| --- | --- |
+| OPS-20, OPS-22, QA-08, AUTH-09 | #23–26 respectively, under #20. #23 blocks #24–26. |
+| OPS-32 | #27 under #22. Existing selective runs alone do not satisfy every gate. |
+| ERRC-26, ERRC-28 through ERRC-31 | #28–32 in order under #21 |
+| DOC-28 | #33 and #34. Keep fallback until hosted acceptance. |
+| DOC-29 | AGPL detected after #58. Keep open for ownership confirmation and About review. |
+| QA-11 | Coverage merged in #57 (2d39f21d), internal publication verified on #79. Keep open for fork artifact and upload-skip evidence. |
+| OPS-33 | CodeQL landed in #55 with follow-up #59. Retain the approved fork evidence requirement under #33. |
+| OPS-35 | #79 verified and archived. Draft #78 is a separate Kotlin upgrade. |
+
+All nine #74 review threads were resolved at inspection. Preserve task-detail
+authority until every criterion is represented, including #24 target proof and
+#32 future major-version product approval. The approved projection workflow
+supersedes the original prohibition on synchronization for generated issue
+sections only. OpenSpec publishes to GitHub in one direction. Issue edits never
+update specifications. Assignment, relationships and scheduling remain GitHub-native.
