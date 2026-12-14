@@ -74,3 +74,5 @@ class ProjectLifecycleTests(unittest.TestCase):
             operation = gh_operation([action, identifier])
             self.assertEqual(operation[:3], ["gh", "api", "graphql"])
             self.assertIn(f"{variable}={identifier}", operation)
+            mutation_name = "unarchive" if action == "restore" else action
+            self.assertIn(f"{mutation_name}ProjectV2", operation[4])
