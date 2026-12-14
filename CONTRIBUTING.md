@@ -22,6 +22,7 @@ Squarewise is a documentation-first, tracker-driven, modular Kotlin/Spring appli
   - [3. Implementing Code](#3-implementing-code)
   - [4. Testing & Validation](#4-testing--validation)
   - [5. Committing Changes](#5-committing-changes)
+  - [Mandatory Ponytail review](#mandatory-ponytail-review)
   - [6. Submitting a Pull Request](#6-submitting-a-pull-request)
 - [Architecture & Design Principles](#architecture--design-principles)
   - [SOLID File Separation](#solid-file-separation)
@@ -196,18 +197,38 @@ git add <files>
 git commit -m "feat(expense-core): implement recurring expense calculator"
 ```
 
+### Mandatory Ponytail review
+
+Before opening any PR, including a draft, run `$ponytail:ponytail-review` on
+the full change against the target branch. Include callers, tests, workflows
+and documentation. Check correctness, safety, expected load and needless
+complexity. Fix every finding with `$ponytail:ponytail`, rerun the affected
+checks, then review again until the verdict is **Ship with zero comments**.
+Repeat for every change, including review fixes and rebases. If the skills
+are unavailable, obtain the review before submitting. Never self-certify an
+unrun review.
+
+Put this line in the PR body, replacing the placeholder with the full output
+of `git rev-parse HEAD` for the reviewed commit.
+
+```text
+Ponytail review - Ship - 0 comments - <full head SHA>
+```
+
+Update the evidence after each new commit. Required CI checks the declaration
+against the PR head. Independent approval and resolved conversations still apply.
+
 ### 6. Submitting a Pull Request
 1. Push your branch to GitHub:
    ```sh
    git push origin feat/my-new-feature
    ```
-2. Open a Pull Request targeting `master`.
-3. Complete the automatically loaded PR template with:
+2. Prepare the PR template with the current review evidence and the following details.
    - **Objective**: What problem does this PR solve?
    - **Changes**: Bulleted summary of changes made.
    - **Verification**: Exact test/validation commands executed and their output.
    - **Documentation**: Confirmation of updated docs/KDocs.
-4. Ensure all CI checks pass.
+3. Open the reviewed PR targeting `master` and ensure all CI checks pass.
 
 Pull requests must not contain undisclosed vulnerability details. Send security
 questions and reports to [security@subhrodip.com](mailto:security+squarewise@subhrodip.com)

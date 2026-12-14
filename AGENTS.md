@@ -7,6 +7,16 @@ Never edit, generate, commit, rebase, merge or cherry-pick on master. Fetch
 Use a separate worktree for unrelated edits. Verify `git branch --show-current`
 before every progress update and commit.
 
+## Mandatory before every pull request
+
+Run `$ponytail:ponytail-review` on the entire proposed diff and its callers
+before opening any PR, including drafts. Fix every finding with
+`$ponytail:ponytail`, rerun affected checks and repeat the review until the
+verdict is Ship with zero comments. Repeat after every delta. Never open or
+update a PR with outstanding findings or claim a review that did not run.
+Follow the [review evidence rule](CONTRIBUTING.md#mandatory-ponytail-review)
+for the exact reviewed commit. Independent GitHub approval is still required.
+
 ## OpenSpec lifecycle
 
 Every engineering change requires a GitHub issue and a proportional OpenSpec

@@ -53,6 +53,12 @@ edits, avoid generated artifacts and credentials, and use the repository's exist
 validation and Make targets. If work must be split, register the child task before
 delegating it and record the handoff.
 
+## Mandatory PR review
+
+Before every PR and after each delta, follow the
+[Ponytail review loop](../CONTRIBUTING.md#mandatory-ponytail-review).
+Only submit a reviewed head with Ship and zero comments.
+
 ## Completing an increment
 
 Run the declared checks, review scope and commit a coherent increment.
