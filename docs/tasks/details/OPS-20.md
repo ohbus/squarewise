@@ -1,6 +1,6 @@
 # OPS-20: Reliability, security, and capacity release gates
 
-Linked OpenSpec: [`align-open-issues-to-openspec`](../../../openspec/changes/align-open-issues-to-openspec/)
+Linked OpenSpec: [`establish-production-release-gates`](../../../openspec/changes/establish-production-release-gates/)
 through GitHub issue [#23](https://github.com/ohbus/squarewise/issues/23).
 
 Status: implementation/framework complete; launch evidence remains open.

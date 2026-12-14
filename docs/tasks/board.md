@@ -360,4 +360,4 @@ This workstream manages the six-digit `DM-L-C-EE` domain/module error-code stand
 
 | ID | Owner | Status | Deliverable |
 | --- | --- | --- | --- |
-| [OPS-35](details/OPS-35.md) | coordinator | in_progress | Verify Gradle 9.9.4, pgJDBC 42.7.15, and Spotless 8.12.0 with Kotlin 2.4.21 |
+| [OPS-35](details/OPS-35.md) | coordinator | done | Verify Gradle 9.9.4, pgJDBC 42.7.15, and Spotless 8.12.0 with Kotlin 2.4.21 |

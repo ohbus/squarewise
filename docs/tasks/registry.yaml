@@ -34,7 +34,7 @@
       "id": "OPS-35",
       "title": "Verify the Gradle refresh with Kotlin 2.4.21",
       "phase": "implementation",
-      "status": "in_progress",
+      "status": "done",
       "owner_role": "coordinator",
       "owner_agent": "/root",
       "depends_on": [
