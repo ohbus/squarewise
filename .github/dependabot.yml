@@ -1,3 +1,4 @@
+---
 version: 2
 updates:
   - package-ecosystem: gradle
@@ -44,7 +45,8 @@ updates:
       fixture-python-minor-and-patch:
         update-types: [minor, patch]
 
-  # Best-effort Docker coverage; ARG/env indirection remains guarded by sbom-validate.
+  # Best-effort Docker coverage; ARG/env indirection remains guarded by
+  # sbom-validate.
   - package-ecosystem: docker
     directories:
       - /.devcontainer
