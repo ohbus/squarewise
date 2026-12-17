@@ -11,13 +11,53 @@ Start Here is the landing table for Ready, open, unassigned issues without
 external blockers. Delivery uses Backlog, Ready, In Progress, In Review and
 Done columns without mandatory grouping. My Work filters by @me. Maintainer
 shows priority P0–P3, labels, assignments, release milestone, parent,
-sub-issue progress, linked PRs and optional Workstream. Preserve hidden
+sub-issue progress, linked PRs and required Workstream. Preserve hidden
 Size, Iteration and Target Date values. Review PRs in GitHub Pull Requests.
 
 Add new issues to Backlog, confirm scope and blockers before Ready, move
 assigned work to In Progress and submitted reports or PRs to In Review.
 Move closed issues to Done. Recheck readiness when reopening, returning
 ready work to Ready. Archive completed items after 14 days.
+
+## Field completeness gate
+
+No issue may be treated as actionable until it has one Project 4 card and the
+following values have been checked against its current scope:
+
+| Field | Rule |
+| --- | --- |
+| Status | One of `Backlog`, `Ready`, `In Progress`, `In Review`, or `Done`; it must match the issue lifecycle. |
+| Priority | Required for every card; use `P0`–`P3` based on impact and urgency. |
+| Workstream | Required for every card; select at least one configured workstream. |
+| Size | Required for every card; use the configured `XS`, `S`, `M`, or `L` estimate. |
+| Iteration and Target Date | Required for scheduled work; otherwise record the explicit not-scheduled decision in the issue. |
+| Assignee | Backlog and Ready may be unassigned. Assign before work starts. |
+| Milestone | Required for release-gated work; otherwise record why it is not applicable. |
+| Parent, dependencies, and linked PR | Must match the native relationships and current delivery state; record `None` when independent or not yet available. |
+
+This gate applies on issue creation, reopening, every status transition, PR
+handoff, and closure. An unexplained blank, stale value, or contradiction
+blocks the transition and must be corrected first. Before changing Project
+fields or workflows, audit every card and record the issue number, field,
+observed value, correction, and any hosted limitation. The audit must inspect
+the live Project data rather than relying on repository snapshots; the
+read-only baseline command is:
+
+```sh
+uv run --frozen --no-build python tools/ci/project_lifecycle.py --audit
+```
+
+Hourly and manual runs audit open issues after reconciliation. Archived cards
+do not count toward active membership. Under Contributor notes, start a line
+with `Unscheduled.` when both schedule fields are empty. Remove that line
+when setting both fields. For submitted reports without a non-draft closing
+PR, add `Review report: <evidence link>` during review. Use one type label
+matching the native type (docs and epics use Task). Verify milestone,
+parent, dependencies and non-closing links manually.
+
+The coordinator owns the audit and the hosted correction. Repository changes
+must not claim that the gate passes until the live audit has no unexplained
+blanks.
 
 ## Labels and milestone
 

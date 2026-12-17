@@ -37,6 +37,15 @@ See [Project setup](github-project-setup.md). Use native parents and blockers.
 Reserve the blocked label for external dependencies. Use Refs for partial
 work and Closes only after acceptance.
 
+Every issue must have exactly one Project card with current metadata before it
+is actionable. The coordinator must verify all configured fields before each
+status transition: `Status`, `Priority`, `Workstream`, and `Size` are always
+required; scheduling, milestone, assignment, hierarchy, and linked-PR fields
+are required when applicable and must otherwise have an explicit recorded
+reason. An unexplained blank blocks the transition, PR handoff, or closure.
+Use the [field completeness gate](github-project-setup.md#field-completeness-gate)
+for the field matrix and audit procedure.
+
 Before cutover the coordinator registers new work by GitHub number on the
 fallback board with a linked OpenSpec proposal. After cutover this directory
 is frozen. GitHub owns issue identity, discussion and assignment. Project
