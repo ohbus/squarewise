@@ -79,7 +79,7 @@ redis-clear-rate-limit: ## Delete only the squarewise:rl:v1:* local limiter name
 	@$(COMPOSE) -f $(DEV_COMPOSE) exec -T redis redis-cli -a "$${REDIS_PASSWORD:-squarewise-redis-local-only}" --no-auth-warning --scan --pattern 'squarewise:rl:v1:*' | while IFS= read -r key; do [ -z "$$key" ] || $(COMPOSE) -f $(DEV_COMPOSE) exec -T redis redis-cli -a "$${REDIS_PASSWORD:-squarewise-redis-local-only}" --no-auth-warning DEL "$$key" >/dev/null; done
 
 generate-secrets: ## Generate cryptographically secure keys and passwords for CI and deployment
-	@$(UV_RUN) python tools/ops/generate_secrets.py
+	@$(UV_RUN) python tools/ops/generate_secrets.py --output infra/local/.env.generated
 
 lint: contracts ## Run contracts, compatible Spotless formatting baseline, and Gradle checks
 	@$(GRADLE) spotlessCheck check

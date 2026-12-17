@@ -192,12 +192,19 @@ When the stack is running, services are accessible at:
 Squarewise uses deterministic local fixture keys for clone-and-run local development. For CI repository secrets and production deployments, generate high-entropy keys with:
 
 ```sh
-# Generate a complete set of cryptographically secure secrets
+# Generate a complete set of cryptographically secure secrets into an ignored file
 make generate-secrets
 
-# Or directly via Python
-python3 tools/ops/generate_secrets.py
+# Or directly via Python; choose env, export, or json serialization
+uv run --frozen --no-build python tools/ops/generate_secrets.py --format env
+
+# Load env-format values into the current shell without printing them
+set -a; . infra/local/.env.generated; set +a
 ```
+
+The generator prints only the output path. The generated file is owner-readable
+and owner-writable (`0600`) and is ignored by Git; do not copy its contents into
+shell history, logs, or committed configuration.
 
 See the complete matrix and GitHub Actions mapping in [`infra/local/env-secrets-matrix.example`](infra/local/env-secrets-matrix.example) and the [CI Secrets Documentation](docs/operations/ci.md#ci-secrets-and-environment-variables).
 

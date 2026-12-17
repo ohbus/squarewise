@@ -302,8 +302,16 @@ To generate a complete, fresh set of cryptographically strong secrets for GitHub
 
 ```sh
 make generate-secrets
-# or: python3 tools/ops/generate_secrets.py
+# or: uv run --frozen --no-build python tools/ops/generate_secrets.py --format env
+# Load the generated env file without echoing its values:
+set -a; . infra/local/.env.generated; set +a
 ```
+
+The generator prints only `infra/local/.env.generated`; secret values are never
+written to stdout. The generated file is ignored by Git and created with `0600`
+permissions. For CI, copy values through the platform's secret manager rather
+than committing or logging this file. Use `--format export` or `--format json`
+when a non-shell representation is required.
 
 A complete configuration catalog and policy matrix is documented in
 [`infra/local/env-secrets-matrix.example`](../../infra/local/env-secrets-matrix.example).
