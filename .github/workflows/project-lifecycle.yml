@@ -21,3 +21,8 @@ jobs:
       - run: uv run --frozen --no-build --no-project python tools/ci/project_lifecycle.py --apply
         env:
           GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}
+      - name: Audit open Delivery cards
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: uv run --frozen --no-build --no-project python tools/ci/project_lifecycle.py --audit
+        env:
+          GH_TOKEN: ${{ secrets.PROJECT_TOKEN }}

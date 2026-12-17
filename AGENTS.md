@@ -28,6 +28,24 @@ tasks, review the rendered issue, pass strict validation and attach evidence.
 After acceptance publish verified requirements and archive the change.
 Use Refs for partial work and Closes only for complete acceptance.
 
+## GitHub Project field completeness gate
+
+Every issue must have exactly one card in `Squarewise Delivery` before it is
+actionable. Before an issue enters `Ready`, `In Progress`, `In Review`, or
+`Done`, the coordinator MUST verify every configured Project field and the
+issue metadata against the issue's scope. Status, Priority, Workstream, and
+Size are required for every card; Iteration, Target Date, milestone,
+assignee, parent/dependency, and linked PR values are required whenever they
+apply. A field may be not applicable only when that decision is recorded in
+the issue; an unexplained blank is a failure. Missing, stale, or contradictory
+values block the transition, PR handoff, and closure until corrected.
+
+Audit all open active cards before changing this rule or its field
+configuration. Closed and archived cards remain untouched by the active-card
+audit. Record the issue numbers, missing fields, corrections, and any hosted
+limitations in the delivery evidence. The canonical field matrix and audit
+procedure are [documented here](docs/tasks/github-project-setup.md#field-completeness-gate).
+
 ## Fresh-session context protocol
 
 Before changing files, every new agent session must load the repository context in

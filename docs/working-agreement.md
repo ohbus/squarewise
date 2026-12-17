@@ -13,6 +13,23 @@ relationships and discussion and Project for priority and status. Every change
 requires a reviewed OpenSpec proposal. Backfill verified behavior when touched,
 validate contracts first and publish accepted capabilities on archive.
 
+## Project field completeness gate
+
+Every issue must have one `Squarewise Delivery` card and complete, current
+metadata before it is actionable. Before moving an issue to `Ready`, `In
+Progress`, `In Review`, or `Done`, verify every configured Project field and
+the corresponding issue metadata. `Status`, `Priority`, `Workstream`, and
+`Size` are mandatory for every card. `Iteration`, `Target Date`, milestone,
+assignee, parent/dependency, and linked pull request are mandatory when they
+apply to the work. A non-applicable field must have that decision recorded in
+the issue; an unexplained blank is not valid. Missing or contradictory data
+blocks the transition, PR handoff, and closure.
+
+This is a blocking gate, not a best-effort review. Audit existing cards before
+changing Project fields or workflow rules, and record missing fields,
+corrections, and hosted limitations as delivery evidence. See the [canonical
+field matrix and audit procedure](tasks/github-project-setup.md#field-completeness-gate).
+
 ## Starting in the middle of work
 
 1. Read `AGENTS.md` and `README.md`.
