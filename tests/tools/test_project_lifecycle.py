@@ -93,14 +93,34 @@ class ProjectLifecycleTests(unittest.TestCase):
         issue["assigned"] = True
         issue["notes"] += "\nReview report: https://example.org/report"
         self.assertEqual(violations(issue), [])
+        card["status"] = "Ready"
+        issue["assigned"] = False
+        self.assertEqual(violations(issue), [])
+        card["status"] = "In Review"
+        issue["assigned"] = True
         card.update({"priority": None, "size": None, "work": [], "target": "2026-12-17"})
         self.assertEqual(violations(issue), ["Priority", "Size", "Workstream", "Iteration / Target Date"])
         issue["cards"].append(card)
         self.assertIn("expected one active Delivery card", violations(issue))
 
+    def test_accessibility_type(self) -> None:
+        """Accept the configured accessibility feature label and reject unknown types."""
+        issue: DeliveryIssue = {
+            "number": 46, "notes": "Unscheduled.", "assigned": False, "review": False,
+            "kind": "Feature", "labels": ["type:accessibility"],
+            "cards": [{"status": "Ready", "priority": "P3", "size": "S",
+                       "work": ["Quality"], "iteration": None, "target": None}],
+        }
+        self.assertEqual(violations(issue), [])
+        issue["labels"] = ["type:unknown"]
+        self.assertEqual(violations(issue), ["native type / type label"])
+
     def test_read_only_audit(self) -> None:
         """An archived-only issue has no active card and must never trigger restoration here."""
-        row = {"number": 36, "kind": "Task", "labels": ["type:task"], "cards": []}
+        row: DeliveryIssue = {
+            "number": 36, "notes": "", "assigned": False, "review": False,
+            "kind": "Task", "labels": ["type:task"], "cards": [],
+        }
         with patch("sys.argv", ["lifecycle", "--audit"]), patch("subprocess.run") as run, \
                 patch("subprocess.check_output", return_value=json.dumps(row).encode()) as query, \
                 patch.dict(os.environ, GITHUB_STEP_SUMMARY=""):

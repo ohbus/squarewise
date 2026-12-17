@@ -54,6 +54,8 @@ when setting both fields. For submitted reports without a non-draft closing
 PR, add `Review report: <evidence link>` during review. Use one type label
 matching the native type (docs and epics use Task). Verify milestone,
 parent, dependencies and non-closing links manually.
+Historical review markers may remain when work returns to Ready; the audit
+requires review evidence only while a card is In Review.
 
 The coordinator owns the audit and the hosted correction. Repository changes
 must not claim that the gate passes until the live audit has no unexplained

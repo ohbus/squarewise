@@ -17,11 +17,11 @@
 
 ### Acceptance criteria
 
-- [x] Generated secret values are never written to stdout.
-- [x] The default file is ignored and restricted to owner read/write permissions.
-- [x] env, export, and json formats remain available in the generated file.
-- [x] Invalid or unwritable output paths return non-zero.
-- [x] Typed regression tests cover formats, keys, permissions, stdout redaction, and failure behavior.
+- [ ] Generated secret values are never written to stdout.
+- [ ] The default file is ignored and restricted to owner read/write permissions.
+- [ ] env, export, and json formats remain available in the generated file.
+- [ ] Invalid or unwritable output paths return non-zero.
+- [ ] Typed regression tests cover formats, keys, permissions, stdout redaction, and failure behavior.
 
 ### Validation commands
 

@@ -40,8 +40,9 @@ apply. A field may be not applicable only when that decision is recorded in
 the issue; an unexplained blank is a failure. Missing, stale, or contradictory
 values block the transition, PR handoff, and closure until corrected.
 
-Audit all existing cards before changing this rule or its field configuration,
-and record the issue numbers, missing fields, corrections, and any hosted
+Audit all open active cards before changing this rule or its field
+configuration. Closed and archived cards remain untouched by the active-card
+audit. Record the issue numbers, missing fields, corrections, and any hosted
 limitations in the delivery evidence. The canonical field matrix and audit
 procedure are [documented here](docs/tasks/github-project-setup.md#field-completeness-gate).
 

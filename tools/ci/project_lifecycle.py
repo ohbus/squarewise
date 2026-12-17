@@ -170,12 +170,13 @@ def violations(issue: DeliveryIssue) -> list[str]:
     """Return field names only, keeping issue-controlled content out of summaries."""
     errors: list[str] = []
     kinds = {"type:task": "Task", "type:docs": "Task", "type:epic": "Task",
+             "type:accessibility": "Feature",
              "type:bug": "Bug", "type:feature": "Feature"}
     labels = issue["labels"]
     if len(labels) != 1 or not issue["kind"] or kinds.get(labels[0]) != issue["kind"]:
         errors.append("native type / type label")
     if len(issue["cards"]) != 1:
-        return errors + ["expected one active Delivery card"]
+        return [*errors, "expected one active Delivery card"]
     card = issue["cards"][0]
     status = card["status"]
     if status not in ("Backlog", "Ready", "In Progress", "In Review"):
@@ -193,7 +194,7 @@ def violations(issue: DeliveryIssue) -> list[str]:
     if bool(card["iteration"]) != bool(card["target"]) or bool(card["target"]) == unscheduled:
         errors.append("Iteration / Target Date")
     report = any(line.startswith("Review report: ") and line.removeprefix("Review report: ").strip() for line in notes)
-    if (status == "In Review") != (issue["review"] or report):
+    if status == "In Review" and not (issue["review"] or report):
         errors.append("review evidence / Status")
     return errors
 
