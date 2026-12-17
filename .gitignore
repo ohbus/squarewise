@@ -9,6 +9,7 @@ node_modules/
 __pycache__/
 *.pyc
 .env
+infra/local/.env.generated
 !infra/local/.env.example
 CLAUDE.md
 GEMINI.md

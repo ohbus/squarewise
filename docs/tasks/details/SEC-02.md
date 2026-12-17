@@ -35,3 +35,17 @@ security audit findings (H-1, H-2, M-1 through M-5, L-1 through L-6).
 - `python tools/ops/check_security_hygiene.py`: passed (1041 tracked files clean).
 - `python tools/ops/validate_sbom_baseline.py`: passed.
 - `./gradlew test`: passed across all modules (Accounts, Expense Core, Notifications, BFF, and libraries).
+
+## CodeQL secret-output follow-up (#106)
+
+The secret-generation helper now writes `env`, `export`, and `json` output to
+`infra/local/.env.generated` by default, using atomic replacement and `0600`
+permissions. The path is ignored by Git, and the CLI prints only that path;
+invalid output paths return a non-zero status without writing secret values to
+standard output. Typed regression tests cover formats, required keys,
+permissions, stdout redaction, and output failures. Shell-loading instructions
+use `set -a; . infra/local/.env.generated; set +a` so values are not echoed.
+
+Known limitation: the generator does not create missing parent directories;
+operators must choose an existing writable output directory. This keeps invalid
+deployment paths fail-fast and avoids silently placing credentials elsewhere.
