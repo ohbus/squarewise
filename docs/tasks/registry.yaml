@@ -54,6 +54,7 @@
       ],
       "validation_commands": [
         "openspec validate refresh-gradle-with-kotlin-2421 --strict",
+        "./gradlew --version",
         "./gradlew build spotlessCheck jacocoTestReport",
         "make contracts sbom-validate",
         "git diff --check"
@@ -61,6 +62,43 @@
       "evidence": [],
       "reviewer": "/root",
       "blocker": null
+    },
+    {
+      "id": "OPS-34",
+      "title": "Verify the Gradle and Kotlin dependency refresh",
+      "phase": "implementation",
+      "status": "blocked",
+      "owner_role": "coordinator",
+      "owner_agent": "/root",
+      "depends_on": [
+        "FND-01"
+      ],
+      "owned_paths": [
+        "gradle/",
+        "settings-gradle.lockfile",
+        "app/expense-core/src/test/kotlin/com/subhrodip/squarewise/expensecore/recurring/RecurringExpenseOptionalOutboxTest.kt",
+        "README.md",
+        "docs/implementation/technology-decisions.md",
+        "openspec/changes/upgrade-gradle-kotlin-toolchain/",
+        "docs/tasks/details/OPS-34.md"
+      ],
+      "specification": "docs/tasks/details/OPS-34.md",
+      "acceptance_criteria": [
+        "Verify the locked Java 25 toolchain and exact candidate CI gates."
+      ],
+      "validation_commands": [
+        "openspec validate upgrade-gradle-kotlin-toolchain --strict",
+        "./gradlew --version",
+        "./gradlew build spotlessCheck jacocoTestReport",
+        "make contracts sbom-validate",
+        "git diff --check"
+      ],
+      "evidence": [
+        "Candidate 26b801e0 passed the locked Java 25 build, focused regression, four boot JARs, PostgreSQL integration, contracts, SBOM, and strict OpenSpec validation.",
+        "Hosted Java/Kotlin CodeQL passed on master with CLI 2.27.6 and rejected Kotlin 2.5.0 on PR #78."
+      ],
+      "reviewer": "/root",
+      "blocker": "Released CodeQL CLI 2.27.6 rejects Kotlin 2.5.0. Wait for a released compatible extractor and verify the hosted gates on the candidate."
     },
     {
       "id": "DOC-01",
